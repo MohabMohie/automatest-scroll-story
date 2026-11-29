@@ -228,6 +228,36 @@ for name, cfg in R.SETS.items():
     amb_linked = {a for (a, b) in ed if a[0] == "a"}
     if len(amb_linked & {f"a{i}" for i in range(6)}) != 6: fail(f"{name}: not all 6 amber nodes joined at K4")
     rep["sets"][name]["samples"] = smp
+# ---------------------------------------------------------------- v4: stray isolated ghost blobs (faint leftovers / elements growing early)
+_FULL = [np.array(c, np.int16) for c in (R.BLUE, R.RED, R.AMBER, R.GREY, R.NAVY, R.DIM)]
+def ghost_blobs(img):
+    """isolated components (not touching anything else) that are visible but washed-out: no pixel within 60/255 per channel of a full
+    palette colour. A real node that is fading in or out has such a stage for a frame or two; a stray ghost stays for many."""
+    a = img.astype(np.int16)
+    dW = np.abs(a - np.array(R.WASH)).max(axis=2); dM = np.abs(a - np.array(R.MIST)).max(axis=2)
+    m = (np.minimum(dW, dM) > 14).astype(np.uint8)
+    n, lb, st, cen = cv2.connectedComponentsWithStats(m, connectivity=8)
+    out = []
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] < 10: continue
+        px = a[lb == i]
+        sat = any((np.abs(px - c).max(axis=1) <= 60).any() for c in _FULL)
+        if not sat: out.append((int(cen[i][0]), int(cen[i][1]), int(st[i, cv2.CC_STAT_AREA])))
+    return out
+
+for name, cfg in R.SETS.items():
+    F = cfg["fpb"] * R.BEATS; smp = sample_frames(F); sset = set(smp.values())
+    gf = {}
+    for f in range(F):
+        g = ghost_blobs(np.array(Image.open(FR / name / f"{f:03d}.webp").convert("RGB")))
+        if g: gf[f] = g
+    run = best = 0; prev = -9; at = None
+    for f in sorted(gf):
+        run = run + 1 if f == prev + 1 else 1; prev = f
+        if run > best: best, at = run, f
+    rep["sets"][name]["ghost_frames"] = {str(k): v for k, v in gf.items()}; rep["sets"][name]["max_consecutive_ghost"] = best
+    for f in sorted(sset & set(gf)): fail(f"{name} frame {f} (sample): stray ghost blob(s) {gf[f]}")
+    if best > 2: fail(f"{name}: stray washed-out ghost blob on {best} consecutive frames (ending {at}, e.g. {gf[at]}); max allowed 2")
 (ROOT / "tools" / "_qc" / "qc-report.json").write_text(json.dumps(rep, indent=2))
 print(json.dumps({k: {x: (v[x] if x != 'keyframes' else 'ok') for x in v} for k, v in rep['sets'].items()}, indent=1))
 print("RESULT", "FAIL" if rep["fail"] else "PASS", len(rep["fail"]), "fails", len(rep["warn"]), "warns")

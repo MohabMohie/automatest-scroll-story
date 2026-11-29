@@ -269,7 +269,7 @@ def snapmix(ca, cb, tt, b):
     w0, w1 = CW.get(b, CW_DEFAULT)
     return mix(ca, cb, clamp((tt - w0) / (w1 - w0)))
 
-def node_state(A, B, t_g, tt, dmax, b=0):
+def node_state(A, B, t_g, tt, dmax, b=0, nid=''):
     """interpolate one node between two keyframe states"""
     dl = B["dly"]
     te = ease((tt - dl) / max(1e-6, 1 - dmax))
@@ -284,7 +284,13 @@ def node_state(A, B, t_g, tt, dmax, b=0):
     col = snapmix(A["col"], B["col"], tt, b)
     w0, w1 = CW.get(b, CW_DEFAULT)
     pulse = 1 + 0.22 * math.sin(math.pi * clamp((tt - (w0 - 0.07)) / ((w1 - w0) + 0.14))) if step else 1.0
-    return dict(x=x, y=y, r=lerp(A["r"], B["r"], te) * pulse, col=col, a=lerp(A["a"], B["a"], clamp(te * 1.4)),
+    # fade in/out fast (a washed-out half-visible node for many frames reads as a stray ghost, QC-checked);
+    # the red pipeline (beat 4) starts to appear only once the pyramid has settled into its smaller size
+    if b == 3 and nid.startswith("r") and A["a"] < B["a"]:
+        alpha = clamp((tt - 0.18 - B["dly"]) / 0.25)
+    else:
+        alpha = lerp(A["a"], B["a"], clamp(te * 3.5))
+    return dict(x=x, y=y, r=lerp(A["r"], B["r"], te) * pulse, col=col, a=alpha, 
                 tick=lerp(A["tick"], B["tick"], te), hole=lerp(A["hole"], B["hole"], te), te=te)
 
 def render(args):
@@ -318,7 +324,7 @@ def render(args):
     ns = {}
     arrive = {}
     for nid in A["nodes"]:
-        ns[nid] = node_state(A["nodes"][nid], B["nodes"][nid], t, tt, dmax, b)
+        ns[nid] = node_state(A["nodes"][nid], B["nodes"][nid], t, tt, dmax, b, nid)
     # beat-3 pulse as amber nodes arrive
     if b == 2:
         for nid in ns:
