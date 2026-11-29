@@ -1,0 +1,9 @@
+node_modules/
+tools/_qc/
+screenshots/v1/
+*.log
+screenshots/v2-*
+screenshots/contact-v2.png
+screenshots/results-v2.json
+screenshots/live-*
+tools/gen_frames.py
