@@ -81,6 +81,12 @@ html[dir="rtl"].scrub .meter i{transform-origin:right center}
   .legend{font-size:14px;gap:3px;margin-top:8px}
   .scrub .beat-logo{height:22px;margin-bottom:6px}
 }
+/* very tall viewports (aspect < 9:20, e.g. foldable cover screens, 21:9 phones): the portrait frame would be cropped at the sides,
+   so fit it to the width instead and fade the baked-in background gears at the frame's top and bottom edge */
+@media (max-aspect-ratio: 9/20){
+  .scrub canvas,.scrub .poster img{object-fit:contain;object-position:center}
+  .scrub canvas,.scrub .poster{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent)}
+}
 /* squarish viewports (tablets, small windows): 16:9 frames letter-boxed at the top, cards at the bottom */
 @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2){
   .scrub canvas{object-fit:contain;object-position:center top}

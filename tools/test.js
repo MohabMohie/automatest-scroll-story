@@ -14,8 +14,27 @@ const UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleW
 function lum(c) { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); }
 const ratio = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05); };
 
+async function touchTo(page, vp, y) {
+  // real touch drags via CDP Input.dispatchTouchEvent (synthesizeScrollGesture is a no-op in headless Chrome);
+  // chunks <= 60 % of the viewport height, a short hold before touchEnd so no fling adds distance
+  const cdp = page.__cdp || (page.__cdp = await page.context().newCDPSession(page));
+  const tp = (type, yy) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(vp.width / 2), y: Math.round(yy) }] });
+  let stuck = 0;
+  for (let guard = 0; guard < 120; guard++) {
+    const cur = await page.evaluate(() => scrollY); const d = y - cur;
+    if (Math.abs(d) < 6 || stuck >= 3) return;
+    const slop = 12, step = Math.max(-0.6 * vp.height, Math.min(0.6 * vp.height, d)) + Math.sign(d) * slop;
+    const y0 = d > 0 ? vp.height * 0.85 : vp.height * 0.15, y1 = y0 - step;
+    await tp('touchStart', y0);
+    const n = Math.max(6, Math.round(Math.abs(step) / 22));
+    for (let i = 1; i <= n; i++) { await tp('touchMove', y0 + (y1 - y0) * i / n); await page.waitForTimeout(14); }
+    await page.waitForTimeout(140); await tp('touchEnd', y1); await page.waitForTimeout(80);
+    const after = await page.evaluate(() => scrollY); stuck = Math.abs(after - cur) < 1 ? stuck + 1 : 0;
+  }
+}
+
 async function run(name, ctxOpts, o = {}) {
-  const { js = true, url = '', shots = true, throttle = false, clickLang = false } = o;
+  const { js = true, url = '', shots = true, throttle = false, clickLang = false, touch = false } = o;
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const ctx = await b.newContext({ javaScriptEnabled: js, ...ctxOpts });
   const page = await ctx.newPage();
@@ -54,7 +73,7 @@ async function run(name, ctxOpts, o = {}) {
       let prevF = -1;
       for (const pc of PCTS) {
         const p = pc / 100, y = geo.top + p * (geo.H - geo.vh);
-        await page.evaluate(y => window.scrollTo(0, y), y);
+        if (touch) await touchTo(page, ctxOpts.viewport, y); else await page.evaluate(y => window.scrollTo(0, y), y);
         await page.waitForTimeout(throttle ? 1500 : 800);
         const s = await page.evaluate(({ N }) => {
           const st = window.__story; const cv = document.getElementById('canvas');
@@ -65,6 +84,7 @@ async function run(name, ctxOpts, o = {}) {
             const rc = on.getBoundingClientRect(); card = { x: rc.left, y: rc.top, w: rc.width, h: rc.height };
             fits = rc.top >= 0 && rc.bottom <= innerHeight && rc.left >= 0 && rc.right <= innerWidth + 0.5 && on.scrollHeight <= on.clientHeight + 1;
           }
+          let minFont = 99; if (on) on.querySelectorAll('h3, p, .legend li, .btn, span').forEach(e => { if (e.offsetParent !== null && e.innerText && e.innerText.trim()) minFont = Math.min(minFont, parseFloat(getComputedStyle(e).fontSize)); });
           document.querySelectorAll('.beat:not(.on) a').forEach(a => { if (a.tabIndex >= 0) tabLeak++; });
           // contrast of the active card text
           const texts = on ? [...on.querySelectorAll('h3 span:not([style*="none"]), p span, .legend li')].filter(e => e.offsetParent !== null) : [];
@@ -74,7 +94,7 @@ async function run(name, ctxOpts, o = {}) {
           for (let i = 0; i < d.length; i += 4 * 37) if (Math.abs(d[i] - 242) + Math.abs(d[i + 1] - 247) + Math.abs(d[i + 2] - 252) > 45) nonwash++;
           // figure bbox mapped to css px
           const pos = (cs.objectPosition || '50% 50%').split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : 0.5);
-          return { p: st.progress, f: st.frame, beat: st.beat, dec: st.decoded, card, fits, tabLeak, colors, nonwash,
+          return { minFont, p: st.progress, f: st.frame, beat: st.beat, dec: st.decoded, card, fits, tabLeak, colors, nonwash,
                    cr: { x: cr.left, y: cr.top, w: cr.width, h: cr.height }, fit: cs.objectFit, pos, cw: cv.width, ch: cv.height,
                    dir: getComputedStyle(document.documentElement).direction, beatText: on ? on.querySelector('h3').innerText.trim() : null };
         }, { N });
@@ -82,6 +102,7 @@ async function run(name, ctxOpts, o = {}) {
         if (Math.abs(s.f - expF) > 0) issue(`${name} @${pc}%: frame ${s.f} != expected ${expF}`);
         if (s.f < prevF) issue(`${name} @${pc}%: frame went backwards`); prevF = s.f;
         if (!s.card) issue(`${name} @${pc}%: no active card`);
+        r.minFont = Math.min(r.minFont || 99, s.minFont); if (s.minFont < 11) issue(`${name} @${pc}%: text too small (${s.minFont}px)`);
         if (s.card && !s.fits) issue(`${name} @${pc}%: card clipped/overflowing ${JSON.stringify(s.card)}`);
         if (s.tabLeak) issue(`${name} @${pc}%: ${s.tabLeak} focusable link(s) inside hidden cards`);
         if (s.nonwash < 3) issue(`${name} @${pc}%: canvas looks blank`);
@@ -142,6 +163,21 @@ async function run(name, ctxOpts, o = {}) {
 }
 
 const D = { width: 1280, height: 720 };
+const UA_AND = (m) => `Mozilla/5.0 (Linux; Android 14; ${m}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36`;
+const UA_IPAD = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15';
+const dev = (w, h, dpr, ua) => ({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, isMobile: true, hasTouch: true, userAgent: ua });
+const PHONES = [
+  ['dev-galaxy-s24-ultra-412x915', dev(412, 915, 3.5, UA_AND('SM-S928B')), { touch: true }],
+  ['dev-iphone-15-393x852', dev(393, 852, 3, UA_IPHONE), { touch: true }],
+  ['dev-iphone-14-pro-393x852', dev(393, 852, 3, UA_IPHONE), { touch: true, shots: false }],
+  ['dev-iphone-se-375x667', dev(375, 667, 2, UA_IPHONE), { touch: true }],
+  ['dev-pixel-7-412x915', dev(412, 915, 2.625, UA_AND('Pixel 7')), { touch: true }],
+  ['dev-android-small-360x740', dev(360, 740, 3, UA_AND('SM-G960F')), { touch: true }],
+  ['dev-ipad-820x1180', { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA_IPAD }, { touch: true }],
+  ['dev-iphone-15-pro-max-430x932', dev(430, 932, 3, UA_IPHONE), { touch: true, shots: false }],
+  ['dev-xperia-1-411x960', dev(411, 960, 2.6, UA_AND('XQ-EC72')), { touch: true }],
+  ['dev-galaxy-z-fold-cover-344x882', dev(344, 882, 3, UA_AND('SM-F946B')), { touch: true }],
+];
 const M = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA_IPHONE };
 (async () => {
   const only = process.argv[2];
@@ -164,6 +200,7 @@ const M = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobil
     ['vp-1024x768', { viewport: { width: 1024, height: 768 } }, { shots: false }],
     ['vp-768x1024', { viewport: { width: 768, height: 1024 } }, { shots: false }],
   ].filter(j => !only || j[0] === only || j[0].startsWith(only));
+  if (process.env.DEVICES) { jobs.length = 0; for (const j of PHONES) if (!only || j[0].startsWith(only)) jobs.push(j); }
   for (const [n, c, o] of jobs) { console.log('run', n); await run(n, c, o || {}); }
   fs.writeFileSync(path.join(OUT, only ? `results-${only}.json` : `results-${PFX}.json`), JSON.stringify(results, null, 2));
   console.log('ISSUES', results.issues.length);
