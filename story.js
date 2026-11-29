@@ -8,7 +8,7 @@
   'use strict';
   var root = document.documentElement;
   var qs = new URLSearchParams(location.search);
-  var state = { mode: 'static', progress: 0, frame: 0, loaded: 0, bytes: 0, decoded: 0, set: null, ext: null, draws: 0, ready: false, beat: -1 };
+  var state = { mode: 'static', progress: 0, frame: 0, loaded: 0, bytes: 0, decoded: 0, set: null, ext: null, draws: 0, ready: false, beat: -1, failed: 0, retries: 0 };
   window.__story = state;
 
   function setUi(ui) {
@@ -31,7 +31,7 @@
   if (!ctx) { root.classList.remove('scrub'); return; }
 
   var WINDOW = 12, CONCURRENCY = 6;
-  var set, N, ext, cache = new Map(), inflight = new Map(), want = 0, lastDrawn = -1, raf = 0;
+  var set, N, ext, cache = new Map(), inflight = new Map(), fails = {}, want = 0, lastDrawn = -1, raf = 0;
 
   function pad(n, p) { n = String(n); while (n.length < p) n = '0' + n; return n; }
   function url(i) { return set.path + pad(i, set.pad) + '.' + ext; }
@@ -56,7 +56,11 @@
         return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = URL.createObjectURL(b); });
       })
       .then(function (bmp) { cache.set(i, bmp); inflight.delete(i); evict(); schedule(); return bmp; })
-      .catch(function () { inflight.delete(i); });
+      .catch(function () {
+        // a transient network error must not leave the wrong frame on screen: retry up to 3 times with a growing delay
+        inflight.delete(i); fails[i] = (fails[i] || 0) + 1; state.failed++;
+        if (fails[i] <= 3) setTimeout(function () { if (Math.abs(i - want) <= WINDOW) { state.retries++; pump(); } }, 300 * fails[i]);
+      });
     inflight.set(i, p);
     return p;
   }
