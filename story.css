@@ -1,0 +1,99 @@
+/* Automatest scroll-story prototype (slice 2). Palette from the official logo (coach/presentation-research/palette.md). */
+:root{
+  --blue:#0060A8; --deep:#00335C; --navy:#00263F; --red:#AF0505; --amber:#FFB547; --amber-ink:#B35C00;
+  --wash:#F2F7FC; --ink:#1F2328; --muted:#5C6670; --mist:#E7E7E7;
+  --font:"Noto Sans Arabic","Segoe UI",Tahoma,Alexandria,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--wash);color:var(--ink);font:400 18px/1.6 var(--font)}
+html[data-ui="en"] span[lang="ar"]{display:none}
+html[data-ui="ar"] span[lang="en"]{display:none}
+bdi[lang="en"]{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:8px;top:-80px;background:var(--deep);color:#fff;padding:10px 14px;border-radius:8px;z-index:50}
+.skip:focus{top:8px}
+
+.top{position:absolute;inset-inline:0;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,48px)}
+.logo{height:25px;width:auto;background:#fff;padding:6px 10px;border-radius:10px;box-sizing:content-box}
+.lang{font:600 14px var(--font);color:var(--deep);background:#fff;border:2px solid var(--deep);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}
+.lang:focus-visible,.btn:focus-visible,.skip:focus-visible{outline:3px solid var(--deep);outline-offset:3px;box-shadow:0 0 0 6px var(--amber)}
+
+.intro{padding:110px clamp(20px,6vw,96px) 40px;max-width:980px;margin-inline:auto}
+.intro h1{font-size:clamp(28px,5vw,52px);line-height:1.25;margin:0 0 12px;color:var(--deep)}
+.intro p{margin:0;color:var(--muted);font-size:clamp(17px,2.2vw,22px)}
+
+/* ---------- default (no JS / reduced motion / ?static=1): static, nothing hidden ---------- */
+.story{position:relative}
+.stage{position:relative;overflow:hidden;background:var(--wash)}
+.poster{display:none}
+.final{display:block}
+.final img,.poster img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;background:var(--wash)}
+canvas{display:none}
+.beats{list-style:none;margin:0;padding:20px clamp(20px,6vw,96px) 40px;display:grid;gap:18px;max-width:980px;margin-inline:auto}
+.beat{background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 6px 24px rgba(0,38,63,.10)}
+.beat h3{margin:0 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.3;color:var(--deep)}
+.beat p{margin:0;color:var(--ink)}
+.beat-logo,.beat-cta{display:none}
+.legend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-size:16px}
+.legend li{display:flex;align-items:center;gap:10px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 4px currentColor;background:#fff}
+.dot.amber{color:var(--amber)} .dot.blue{color:var(--blue)} .dot.red{color:var(--red)}
+.meter{display:none}
+
+/* ---------- scroll-scrub mode (class set before first paint, only when motion is allowed) ---------- */
+.scrub .story{height:700vh;height:700svh}
+.scrub .stage{position:sticky;top:0;height:100vh;height:100svh}
+.scrub .poster,.scrub canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.scrub .poster img{width:100%;height:100%;max-height:none;object-fit:cover}
+.scrub canvas{object-fit:cover;object-position:center}
+.scrub .final{display:none}
+.scrub .beats{position:absolute;inset:0;max-width:none;margin:0;padding:0;display:block;pointer-events:none}
+.scrub .beat{position:absolute;opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease;
+  left:clamp(16px,3.5vw,56px);top:50%;margin-top:-100px;width:min(420px,34vw);background:rgba(255,255,255,.96)}
+.scrub .beat.on{opacity:1;transform:none;pointer-events:auto}
+.scrub .beat-cta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.scrub .beat-logo{display:block;height:31px;width:auto;margin:0 0 10px}
+/* final beat: wide card at the bottom centre, ring sits in the upper part of the frame */
+.scrub .beat-final{left:50%;top:auto;bottom:max(18px,4svh);margin:0;width:min(760px,92vw);text-align:center;transform:translate(-50%,12px)}
+.scrub .beat-final.on{transform:translate(-50%,0)}
+.scrub .beat-final .beat-cta{justify-content:center}
+.scrub .beat-final .beat-logo{margin-inline:auto}
+.scrub .meter{display:block;position:absolute;inset-inline:0;bottom:0;height:6px;background:rgba(0,51,92,.12)}
+.scrub .meter i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left center;transform:scaleX(0)}
+html[dir="rtl"].scrub .meter i{transform-origin:right center}
+
+/* phones and other tall viewports: portrait frames, cards at the bottom */
+@media (max-aspect-ratio: 4/5){
+  .scrub .beat{left:16px;right:16px;width:auto;top:auto;bottom:max(20px,env(safe-area-inset-bottom));margin-top:0;padding:16px 18px}
+  .scrub .beat h3{font-size:22px}
+  .scrub .beat p{font-size:16px}
+  .scrub .beat-final{left:16px;right:16px;width:auto;transform:translateY(12px)}
+  .scrub .beat-final.on{transform:none}
+  .scrub .beat-logo{height:26px}
+  .scrub .beat-cta .btn{flex:1 1 150px;justify-content:center;min-height:44px;padding:8px 14px}
+  .scrub .beat-final h3{font-size:20px}
+}
+@media (max-aspect-ratio: 4/5) and (max-width:380px){
+  .scrub .beat{padding:12px 14px}
+  .scrub .beat h3{font-size:19px;line-height:1.25}
+  .scrub .beat p{font-size:15px;line-height:1.45}
+  .legend{font-size:14px;gap:3px;margin-top:8px}
+  .scrub .beat-logo{height:22px;margin-bottom:6px}
+}
+/* squarish viewports (tablets, small windows): 16:9 frames letter-boxed at the top, cards at the bottom */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 3/2){
+  .scrub canvas{object-fit:contain;object-position:center top}
+  .scrub .poster img{object-fit:contain;object-position:center top}
+  .scrub .beat{left:50%;transform:translate(-50%,12px);top:auto;bottom:max(18px,3svh);margin-top:0;width:min(620px,92vw)}
+  .scrub .beat.on{transform:translate(-50%,0)}
+}
+
+.after{padding:56px clamp(20px,6vw,96px) 96px;max-width:980px;margin-inline:auto}
+.after h2{font-size:clamp(26px,4vw,40px);margin:0 0 8px;color:var(--deep)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
+.btn.alt{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+.fine{color:var(--muted);font-size:15px}
+
+@media (prefers-reduced-motion:reduce){ .beat{transition:none} }

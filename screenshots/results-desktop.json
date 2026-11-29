@@ -1,0 +1,213 @@
+{
+  "issues": [
+    "desktop @45%: card overlaps the figure (card {\"x\":51.1875,\"y\":260,\"w\":440,\"h\":157.984375}, figure {\"x0\":485,\"y0\":196,\"x1\":1192,\"y1\":523})",
+    "desktop @90%: card overlaps the figure (card {\"x\":260,\"y\":467.015625,\"w\":760,\"h\":224.1875}, figure {\"x0\":621,\"y0\":114,\"x1\":1077,\"y1\":567})",
+    "desktop: console/page errors [\"Failed to load resource: the server responded with a status of 404 (File not found)\"]"
+  ],
+  "runs": {
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 51,
+            "y": 260,
+            "w": 440,
+            "h": 116
+          },
+          "figure": {
+            "x0": 540,
+            "y0": 94,
+            "x1": 1213,
+            "y1": 626
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 25,
+          "beat": 1,
+          "dec": 8,
+          "card": {
+            "x": 51,
+            "y": 260,
+            "w": 440,
+            "h": 187
+          },
+          "figure": {
+            "x0": 505,
+            "y0": 138,
+            "x1": 1171,
+            "y1": 609
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 50,
+          "beat": 2,
+          "dec": 8,
+          "card": {
+            "x": 51,
+            "y": 260,
+            "w": 440,
+            "h": 158
+          },
+          "figure": {
+            "x0": 584,
+            "y0": 198,
+            "x1": 1111,
+            "y1": 521
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 8,
+          "card": {
+            "x": 51,
+            "y": 260,
+            "w": 440,
+            "h": 158
+          },
+          "figure": {
+            "x0": 485,
+            "y0": 196,
+            "x1": 1192,
+            "y1": 523
+          },
+          "overlap": true,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 8,
+          "card": {
+            "x": 51,
+            "y": 260,
+            "w": 440,
+            "h": 158
+          },
+          "figure": {
+            "x0": 507,
+            "y0": 272,
+            "x1": 1186,
+            "y1": 449
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 8,
+          "card": {
+            "x": 51,
+            "y": 260,
+            "w": 440,
+            "h": 259
+          },
+          "figure": {
+            "x0": 610,
+            "y0": 132,
+            "x1": 1084,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 150,
+          "beat": 6,
+          "dec": 8,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 621,
+            "y0": 114,
+            "x1": 1077,
+            "y1": 567
+          },
+          "overlap": true,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 8,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 680,
+            "y0": 74,
+            "x1": 1015,
+            "y1": 406
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {
+        "0": "v2-desktop-000.png",
+        "15": "v2-desktop-015.png",
+        "30": "v2-desktop-030.png",
+        "45": "v2-desktop-045.png",
+        "60": "v2-desktop-060.png",
+        "75": "v2-desktop-075.png",
+        "90": "v2-desktop-090.png",
+        "100": "v2-desktop-100.png"
+      },
+      "initialTransferBytes": 43653,
+      "initialRequests": 13,
+      "lcpMs": 64,
+      "set": "frames/desktop/",
+      "ext": "webp",
+      "initialFrameBytes": 44656,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 718256,
+      "framesFetched": 79,
+      "decodedMax": 13,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ]
+    }
+  }
+}

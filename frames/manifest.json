@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "generator": "tools/render_frames.py (procedural, deterministic, no AI)",
+  "beats": 7,
+  "sets": {
+    "desktop": {
+      "w": 1280,
+      "h": 720,
+      "count": 168,
+      "path": "frames/desktop/",
+      "ext": "webp",
+      "fallbackExt": "jpg",
+      "pad": 3,
+      "fpb": 24,
+      "box": [
+        0.39,
+        0.13,
+        0.935,
+        0.87
+      ]
+    },
+    "mobile": {
+      "w": 540,
+      "h": 960,
+      "count": 112,
+      "path": "frames/mobile/",
+      "ext": "webp",
+      "fallbackExt": "jpg",
+      "pad": 3,
+      "fpb": 16,
+      "box": [
+        0.1,
+        0.14,
+        0.9,
+        0.6
+      ]
+    }
+  }
+}

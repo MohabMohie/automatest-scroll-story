@@ -1,0 +1,4867 @@
+{
+  "issues": [],
+  "runs": {
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 540,
+            "y0": 125,
+            "x1": 1180,
+            "y1": 595
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.0699,
+          "f": 12,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 633,
+            "y0": 140,
+            "x1": 1163,
+            "y1": 592
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 25,
+          "beat": 1,
+          "dec": 13,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 513,
+            "y0": 146,
+            "x1": 1164,
+            "y1": 601
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.2199,
+          "f": 37,
+          "beat": 1,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 628,
+            "y0": 187,
+            "x1": 1117,
+            "y1": 544
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 50,
+          "beat": 2,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 601,
+            "y0": 208,
+            "x1": 1094,
+            "y1": 511
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.3699,
+          "f": 62,
+          "beat": 2,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 517,
+            "y0": 205,
+            "x1": 1153,
+            "y1": 516
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 508,
+            "y0": 206,
+            "x1": 1172,
+            "y1": 514
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.5199,
+          "f": 87,
+          "beat": 3,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 514,
+            "y0": 268,
+            "x1": 1178,
+            "y1": 451
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 520,
+            "y0": 263,
+            "x1": 1184,
+            "y1": 455
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.6699,
+          "f": 112,
+          "beat": 4,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 600,
+            "y0": 163,
+            "x1": 1083,
+            "y1": 550
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 610,
+            "y0": 132,
+            "x1": 1084,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.8199,
+          "f": 137,
+          "beat": 5,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 610,
+            "y0": 132,
+            "x1": 1084,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 150,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 651,
+            "y0": 126,
+            "x1": 1042,
+            "y1": 514
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.9699,
+          "f": 162,
+          "beat": 6,
+          "dec": 12,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 701,
+            "y0": 117,
+            "x1": 994,
+            "y1": 407
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 701,
+            "y0": 117,
+            "x1": 994,
+            "y1": 407
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {
+        "0": "v3-desktop-000.png",
+        "7": "v3-desktop-007.png",
+        "15": "v3-desktop-015.png",
+        "22": "v3-desktop-022.png",
+        "30": "v3-desktop-030.png",
+        "37": "v3-desktop-037.png",
+        "45": "v3-desktop-045.png",
+        "52": "v3-desktop-052.png",
+        "60": "v3-desktop-060.png",
+        "67": "v3-desktop-067.png",
+        "75": "v3-desktop-075.png",
+        "82": "v3-desktop-082.png",
+        "90": "v3-desktop-090.png",
+        "97": "v3-desktop-097.png",
+        "100": "v3-desktop-100.png"
+      },
+      "initialTransferBytes": 63309,
+      "initialRequests": 13,
+      "lcpMs": 108,
+      "set": "frames/desktop/",
+      "ext": "webp",
+      "initialFrameBytes": 42924,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 1139128,
+      "framesFetched": 121,
+      "decodedMax": 19,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 27,
+            "y0": 140,
+            "x1": 375,
+            "y1": 485
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.0699,
+          "f": 8,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 97,
+            "y0": 149,
+            "x1": 300,
+            "y1": 472
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 17,
+          "beat": 1,
+          "dec": 21,
+          "card": {
+            "x": 16,
+            "y": 678,
+            "w": 358,
+            "h": 146
+          },
+          "figure": {
+            "x0": 51,
+            "y0": 151,
+            "x1": 348,
+            "y1": 476
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.2199,
+          "f": 24,
+          "beat": 1,
+          "dec": 20,
+          "card": {
+            "x": 16,
+            "y": 678,
+            "w": 358,
+            "h": 146
+          },
+          "figure": {
+            "x0": 84,
+            "y0": 181,
+            "x1": 294,
+            "y1": 447
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.2999,
+          "f": 33,
+          "beat": 2,
+          "dec": 17,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 60,
+            "y0": 207,
+            "x1": 330,
+            "y1": 416
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 41,
+          "beat": 2,
+          "dec": 15,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 16,
+            "y0": 206,
+            "x1": 359,
+            "y1": 419
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 50,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 12,
+            "y0": 200,
+            "x1": 377,
+            "y1": 412
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.5199,
+          "f": 58,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 62,
+            "y0": 135,
+            "x1": 325,
+            "y1": 388
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.5999,
+          "f": 67,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 60,
+            "y0": 135,
+            "x1": 329,
+            "y1": 392
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.67,
+          "f": 74,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 46,
+            "y0": 146,
+            "x1": 353,
+            "y1": 455
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 83,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 25,
+            "y0": 149,
+            "x1": 363,
+            "y1": 483
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.8199,
+          "f": 91,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 25,
+            "y0": 149,
+            "x1": 363,
+            "y1": 483
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 100,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 47,
+            "y0": 153,
+            "x1": 337,
+            "y1": 442
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.9699,
+          "f": 108,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 592,
+            "w": 358,
+            "h": 232
+          },
+          "figure": {
+            "x0": 75,
+            "y0": 156,
+            "x1": 314,
+            "y1": 393
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 111,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 592,
+            "w": 358,
+            "h": 232
+          },
+          "figure": {
+            "x0": 75,
+            "y0": 156,
+            "x1": 314,
+            "y1": 393
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {
+        "0": "v3-mobile-000.png",
+        "7": "v3-mobile-007.png",
+        "15": "v3-mobile-015.png",
+        "22": "v3-mobile-022.png",
+        "30": "v3-mobile-030.png",
+        "37": "v3-mobile-037.png",
+        "45": "v3-mobile-045.png",
+        "52": "v3-mobile-052.png",
+        "60": "v3-mobile-060.png",
+        "67": "v3-mobile-067.png",
+        "75": "v3-mobile-075.png",
+        "82": "v3-mobile-082.png",
+        "90": "v3-mobile-090.png",
+        "97": "v3-mobile-097.png",
+        "100": "v3-mobile-100.png"
+      },
+      "initialTransferBytes": 61375,
+      "initialRequests": 13,
+      "lcpMs": 52,
+      "set": "frames/mobile/",
+      "ext": "webp",
+      "initialFrameBytes": 29684,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 771846,
+      "framesFetched": 114,
+      "decodedMax": 21,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "en": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 540,
+            "y0": 125,
+            "x1": 1180,
+            "y1": 595
+          },
+          "overlap": false,
+          "title": "Testing starts scattered."
+        },
+        "7": {
+          "p": 0.0699,
+          "f": 12,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 633,
+            "y0": 140,
+            "x1": 1163,
+            "y1": 592
+          },
+          "overlap": false,
+          "title": "Testing starts scattered."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 25,
+          "beat": 1,
+          "dec": 13,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 513,
+            "y0": 146,
+            "x1": 1164,
+            "y1": 601
+          },
+          "overlap": false,
+          "title": "Automation gives it structure."
+        },
+        "22": {
+          "p": 0.2199,
+          "f": 37,
+          "beat": 1,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 628,
+            "y0": 187,
+            "x1": 1117,
+            "y1": 544
+          },
+          "overlap": false,
+          "title": "Automation gives it structure."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 50,
+          "beat": 2,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 601,
+            "y0": 208,
+            "x1": 1094,
+            "y1": 511
+          },
+          "overlap": false,
+          "title": "AI speeds it up. We review all of it."
+        },
+        "37": {
+          "p": 0.3699,
+          "f": 62,
+          "beat": 2,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 517,
+            "y0": 205,
+            "x1": 1153,
+            "y1": 516
+          },
+          "overlap": false,
+          "title": "AI speeds it up. We review all of it."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 508,
+            "y0": 206,
+            "x1": 1172,
+            "y1": 514
+          },
+          "overlap": false,
+          "title": "CI/CD runs it on every push."
+        },
+        "52": {
+          "p": 0.5199,
+          "f": 87,
+          "beat": 3,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 514,
+            "y0": 268,
+            "x1": 1178,
+            "y1": 451
+          },
+          "overlap": false,
+          "title": "CI/CD runs it on every push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 200
+          },
+          "figure": {
+            "x0": 520,
+            "y0": 263,
+            "x1": 1184,
+            "y1": 455
+          },
+          "overlap": false,
+          "title": "Add AI and CI/CD, and it becomes one connected loop."
+        },
+        "67": {
+          "p": 0.6699,
+          "f": 112,
+          "beat": 4,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 200
+          },
+          "figure": {
+            "x0": 600,
+            "y0": 163,
+            "x1": 1083,
+            "y1": 550
+          },
+          "overlap": false,
+          "title": "Add AI and CI/CD, and it becomes one connected loop."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 610,
+            "y0": 132,
+            "x1": 1084,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "9 chapters. 3 phases. 60 live hours."
+        },
+        "82": {
+          "p": 0.8199,
+          "f": 137,
+          "beat": 5,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 610,
+            "y0": 132,
+            "x1": 1084,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "9 chapters. 3 phases. 60 live hours."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 150,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 651,
+            "y0": 126,
+            "x1": 1042,
+            "y1": 514
+          },
+          "overlap": false,
+          "title": "9 chapters. 3 phases. 60 live hours."
+        },
+        "97": {
+          "p": 0.9699,
+          "f": 162,
+          "beat": 6,
+          "dec": 12,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 701,
+            "y0": 117,
+            "x1": 994,
+            "y1": 407
+          },
+          "overlap": false,
+          "title": "Ready to build this loop yourself?"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 701,
+            "y0": 117,
+            "x1": 994,
+            "y1": 407
+          },
+          "overlap": false,
+          "title": "Ready to build this loop yourself?"
+        }
+      },
+      "shots": {
+        "0": "v3-en-000.png",
+        "7": "v3-en-007.png",
+        "15": "v3-en-015.png",
+        "22": "v3-en-022.png",
+        "30": "v3-en-030.png",
+        "37": "v3-en-037.png",
+        "45": "v3-en-045.png",
+        "52": "v3-en-052.png",
+        "60": "v3-en-060.png",
+        "67": "v3-en-067.png",
+        "75": "v3-en-075.png",
+        "82": "v3-en-082.png",
+        "90": "v3-en-090.png",
+        "97": "v3-en-097.png",
+        "100": "v3-en-100.png"
+      },
+      "initialTransferBytes": 63309,
+      "initialRequests": 13,
+      "lcpMs": 48,
+      "set": "frames/desktop/",
+      "ext": "webp",
+      "initialFrameBytes": 42924,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 1123148,
+      "framesFetched": 118,
+      "decodedMax": 19,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "mobile-en": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 16,
+            "y": 707,
+            "w": 358,
+            "h": 118
+          },
+          "figure": {
+            "x0": 27,
+            "y0": 140,
+            "x1": 375,
+            "y1": 485
+          },
+          "overlap": false,
+          "title": "Testing starts scattered."
+        },
+        "7": {
+          "p": 0.0698,
+          "f": 8,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 16,
+            "y": 706,
+            "w": 358,
+            "h": 118
+          },
+          "figure": {
+            "x0": 97,
+            "y0": 149,
+            "x1": 300,
+            "y1": 472
+          },
+          "overlap": false,
+          "title": "Testing starts scattered."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 17,
+          "beat": 1,
+          "dec": 21,
+          "card": {
+            "x": 16,
+            "y": 678,
+            "w": 358,
+            "h": 146
+          },
+          "figure": {
+            "x0": 51,
+            "y0": 151,
+            "x1": 348,
+            "y1": 476
+          },
+          "overlap": false,
+          "title": "Automation gives it structure."
+        },
+        "22": {
+          "p": 0.2199,
+          "f": 24,
+          "beat": 1,
+          "dec": 20,
+          "card": {
+            "x": 16,
+            "y": 678,
+            "w": 358,
+            "h": 146
+          },
+          "figure": {
+            "x0": 84,
+            "y0": 181,
+            "x1": 294,
+            "y1": 447
+          },
+          "overlap": false,
+          "title": "Automation gives it structure."
+        },
+        "30": {
+          "p": 0.2999,
+          "f": 33,
+          "beat": 2,
+          "dec": 17,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 60,
+            "y0": 207,
+            "x1": 330,
+            "y1": 416
+          },
+          "overlap": false,
+          "title": "AI speeds it up. We review all of it."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 41,
+          "beat": 2,
+          "dec": 15,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 16,
+            "y0": 206,
+            "x1": 359,
+            "y1": 419
+          },
+          "overlap": false,
+          "title": "AI speeds it up. We review all of it."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 50,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 706,
+            "w": 358,
+            "h": 118
+          },
+          "figure": {
+            "x0": 12,
+            "y0": 200,
+            "x1": 377,
+            "y1": 412
+          },
+          "overlap": false,
+          "title": "CI/CD runs it on every push."
+        },
+        "52": {
+          "p": 0.5199,
+          "f": 58,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 706,
+            "w": 358,
+            "h": 118
+          },
+          "figure": {
+            "x0": 62,
+            "y0": 135,
+            "x1": 325,
+            "y1": 388
+          },
+          "overlap": false,
+          "title": "CI/CD runs it on every push."
+        },
+        "60": {
+          "p": 0.5998,
+          "f": 67,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 675,
+            "w": 358,
+            "h": 149
+          },
+          "figure": {
+            "x0": 60,
+            "y0": 135,
+            "x1": 329,
+            "y1": 392
+          },
+          "overlap": false,
+          "title": "Add AI and CI/CD, and it becomes one connected loop."
+        },
+        "67": {
+          "p": 0.6699,
+          "f": 74,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 675,
+            "w": 358,
+            "h": 149
+          },
+          "figure": {
+            "x0": 46,
+            "y0": 146,
+            "x1": 353,
+            "y1": 455
+          },
+          "overlap": false,
+          "title": "Add AI and CI/CD, and it becomes one connected loop."
+        },
+        "75": {
+          "p": 0.7499,
+          "f": 83,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 25,
+            "y0": 149,
+            "x1": 363,
+            "y1": 483
+          },
+          "overlap": false,
+          "title": "9 chapters. 3 phases. 60 live hours."
+        },
+        "82": {
+          "p": 0.8198,
+          "f": 91,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 25,
+            "y0": 149,
+            "x1": 363,
+            "y1": 483
+          },
+          "overlap": false,
+          "title": "9 chapters. 3 phases. 60 live hours."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 100,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 47,
+            "y0": 153,
+            "x1": 337,
+            "y1": 442
+          },
+          "overlap": false,
+          "title": "9 chapters. 3 phases. 60 live hours."
+        },
+        "97": {
+          "p": 0.9699,
+          "f": 108,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 562,
+            "w": 358,
+            "h": 262
+          },
+          "figure": {
+            "x0": 75,
+            "y0": 156,
+            "x1": 314,
+            "y1": 393
+          },
+          "overlap": false,
+          "title": "Ready to build this loop yourself?"
+        },
+        "100": {
+          "p": 0.9999,
+          "f": 111,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 562,
+            "w": 358,
+            "h": 262
+          },
+          "figure": {
+            "x0": 75,
+            "y0": 156,
+            "x1": 314,
+            "y1": 393
+          },
+          "overlap": false,
+          "title": "Ready to build this loop yourself?"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 61375,
+      "initialRequests": 13,
+      "lcpMs": 52,
+      "set": "frames/mobile/",
+      "ext": "webp",
+      "initialFrameBytes": 29684,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 768290,
+      "framesFetched": 113,
+      "decodedMax": 21,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "jpg-fallback": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 540,
+            "y0": 125,
+            "x1": 1180,
+            "y1": 595
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.0699,
+          "f": 12,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 633,
+            "y0": 140,
+            "x1": 1163,
+            "y1": 592
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 25,
+          "beat": 1,
+          "dec": 13,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 513,
+            "y0": 146,
+            "x1": 1164,
+            "y1": 601
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.2199,
+          "f": 37,
+          "beat": 1,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 628,
+            "y0": 187,
+            "x1": 1117,
+            "y1": 544
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 50,
+          "beat": 2,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 601,
+            "y0": 208,
+            "x1": 1094,
+            "y1": 511
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.3699,
+          "f": 62,
+          "beat": 2,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 517,
+            "y0": 205,
+            "x1": 1153,
+            "y1": 516
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 508,
+            "y0": 206,
+            "x1": 1172,
+            "y1": 514
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.5199,
+          "f": 87,
+          "beat": 3,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 514,
+            "y0": 268,
+            "x1": 1178,
+            "y1": 451
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 520,
+            "y0": 263,
+            "x1": 1184,
+            "y1": 455
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.6699,
+          "f": 112,
+          "beat": 4,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 600,
+            "y0": 163,
+            "x1": 1083,
+            "y1": 550
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 610,
+            "y0": 132,
+            "x1": 1084,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.8199,
+          "f": 137,
+          "beat": 5,
+          "dec": 12,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 610,
+            "y0": 132,
+            "x1": 1084,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 150,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 45,
+            "y": 260,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 651,
+            "y0": 126,
+            "x1": 1042,
+            "y1": 514
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.9699,
+          "f": 162,
+          "beat": 6,
+          "dec": 12,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 701,
+            "y0": 117,
+            "x1": 994,
+            "y1": 407
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 260,
+            "y": 467,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 701,
+            "y0": 117,
+            "x1": 994,
+            "y1": 407
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 63309,
+      "initialRequests": 13,
+      "lcpMs": 56,
+      "set": "frames/desktop/",
+      "ext": "jpg",
+      "initialFrameBytes": 192019,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 4248520,
+      "framesFetched": 121,
+      "decodedMax": 19,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "reduced-motion": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": "static",
+      "steps": {},
+      "shots": {
+        "full": "v3-reduced-motion.png"
+      },
+      "initialTransferBytes": 71678,
+      "initialRequests": 6,
+      "lcpMs": 72,
+      "set": null,
+      "ext": null,
+      "initialFrameBytes": 0,
+      "storyHeightVh": 2.38,
+      "visibleBeats": [
+        {
+          "shown": true,
+          "h3": "الـ testing بيبدأ مبعثر."
+        },
+        {
+          "shown": true,
+          "h3": "الـ automation بيدّيله شكل ونظام."
+        },
+        {
+          "shown": true,
+          "h3": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        {
+          "shown": true,
+          "h3": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        {
+          "shown": true,
+          "h3": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        {
+          "shown": true,
+          "h3": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        {
+          "shown": true,
+          "h3": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      ],
+      "finalImgLoaded": true,
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "reduced-motion-mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "static",
+      "steps": {},
+      "shots": {
+        "full": "v3-reduced-motion-mobile.png"
+      },
+      "initialTransferBytes": 68162,
+      "initialRequests": 6,
+      "lcpMs": 76,
+      "set": null,
+      "ext": null,
+      "initialFrameBytes": 0,
+      "storyHeightVh": 2.35,
+      "visibleBeats": [
+        {
+          "shown": true,
+          "h3": "الـ testing بيبدأ مبعثر."
+        },
+        {
+          "shown": true,
+          "h3": "الـ automation بيدّيله شكل ونظام."
+        },
+        {
+          "shown": true,
+          "h3": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        {
+          "shown": true,
+          "h3": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        {
+          "shown": true,
+          "h3": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        {
+          "shown": true,
+          "h3": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        {
+          "shown": true,
+          "h3": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      ],
+      "finalImgLoaded": true,
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "no-js": {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": null,
+      "steps": {},
+      "shots": {
+        "full": "v3-no-js.png"
+      },
+      "initialTransferBytes": 65870,
+      "initialRequests": 5,
+      "lcpMs": 0,
+      "visibleBeats": [
+        {
+          "shown": true,
+          "h3": "الـ testing بيبدأ مبعثر."
+        },
+        {
+          "shown": true,
+          "h3": "الـ automation بيدّيله شكل ونظام."
+        },
+        {
+          "shown": true,
+          "h3": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        {
+          "shown": true,
+          "h3": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        {
+          "shown": true,
+          "h3": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        {
+          "shown": true,
+          "h3": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        {
+          "shown": true,
+          "h3": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      ],
+      "finalImgLoaded": true,
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "mobile-throttled": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 27,
+            "y0": 140,
+            "x1": 375,
+            "y1": 485
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.0699,
+          "f": 8,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 97,
+            "y0": 149,
+            "x1": 300,
+            "y1": 472
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 17,
+          "beat": 1,
+          "dec": 21,
+          "card": {
+            "x": 16,
+            "y": 678,
+            "w": 358,
+            "h": 146
+          },
+          "figure": {
+            "x0": 51,
+            "y0": 151,
+            "x1": 348,
+            "y1": 476
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.2199,
+          "f": 24,
+          "beat": 1,
+          "dec": 20,
+          "card": {
+            "x": 16,
+            "y": 678,
+            "w": 358,
+            "h": 146
+          },
+          "figure": {
+            "x0": 84,
+            "y0": 181,
+            "x1": 294,
+            "y1": 447
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.2999,
+          "f": 33,
+          "beat": 2,
+          "dec": 17,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 60,
+            "y0": 207,
+            "x1": 330,
+            "y1": 416
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 41,
+          "beat": 2,
+          "dec": 15,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 16,
+            "y0": 206,
+            "x1": 359,
+            "y1": 419
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 50,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 12,
+            "y0": 200,
+            "x1": 377,
+            "y1": 412
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.5199,
+          "f": 58,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 732,
+            "w": 358,
+            "h": 92
+          },
+          "figure": {
+            "x0": 62,
+            "y0": 135,
+            "x1": 325,
+            "y1": 388
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.5999,
+          "f": 67,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 60,
+            "y0": 135,
+            "x1": 329,
+            "y1": 392
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.67,
+          "f": 74,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 703,
+            "w": 358,
+            "h": 121
+          },
+          "figure": {
+            "x0": 46,
+            "y0": 146,
+            "x1": 353,
+            "y1": 455
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 83,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 25,
+            "y0": 149,
+            "x1": 363,
+            "y1": 483
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.8199,
+          "f": 91,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 25,
+            "y0": 149,
+            "x1": 363,
+            "y1": 483
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 100,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 602,
+            "w": 358,
+            "h": 222
+          },
+          "figure": {
+            "x0": 47,
+            "y0": 153,
+            "x1": 337,
+            "y1": 442
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.9699,
+          "f": 108,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 592,
+            "w": 358,
+            "h": 232
+          },
+          "figure": {
+            "x0": 75,
+            "y0": 156,
+            "x1": 314,
+            "y1": 393
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 111,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 592,
+            "w": 358,
+            "h": 232
+          },
+          "figure": {
+            "x0": 75,
+            "y0": 156,
+            "x1": 314,
+            "y1": 393
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 61375,
+      "initialRequests": 13,
+      "lcpMs": 500,
+      "set": "frames/mobile/",
+      "ext": "webp",
+      "initialFrameBytes": 29684,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 736974,
+      "framesFetched": 104,
+      "decodedMax": 21,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-360x640": {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 16,
+            "y": 545,
+            "w": 328,
+            "h": 76
+          },
+          "figure": {
+            "x0": 53,
+            "y0": 106,
+            "x1": 317,
+            "y1": 368
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.07,
+          "f": 8,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 16,
+            "y": 545,
+            "w": 328,
+            "h": 76
+          },
+          "figure": {
+            "x0": 105,
+            "y0": 113,
+            "x1": 259,
+            "y1": 358
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 17,
+          "beat": 1,
+          "dec": 21,
+          "card": {
+            "x": 16,
+            "y": 523,
+            "w": 328,
+            "h": 97
+          },
+          "figure": {
+            "x0": 71,
+            "y0": 115,
+            "x1": 296,
+            "y1": 361
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.22,
+          "f": 24,
+          "beat": 1,
+          "dec": 20,
+          "card": {
+            "x": 16,
+            "y": 523,
+            "w": 328,
+            "h": 97
+          },
+          "figure": {
+            "x0": 96,
+            "y0": 137,
+            "x1": 255,
+            "y1": 339
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 33,
+          "beat": 2,
+          "dec": 17,
+          "card": {
+            "x": 16,
+            "y": 545,
+            "w": 328,
+            "h": 76
+          },
+          "figure": {
+            "x0": 77,
+            "y0": 157,
+            "x1": 282,
+            "y1": 315
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 41,
+          "beat": 2,
+          "dec": 15,
+          "card": {
+            "x": 16,
+            "y": 545,
+            "w": 328,
+            "h": 76
+          },
+          "figure": {
+            "x0": 44,
+            "y0": 156,
+            "x1": 305,
+            "y1": 318
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 50,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 545,
+            "w": 328,
+            "h": 76
+          },
+          "figure": {
+            "x0": 41,
+            "y0": 151,
+            "x1": 318,
+            "y1": 313
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.52,
+          "f": 58,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 545,
+            "w": 328,
+            "h": 76
+          },
+          "figure": {
+            "x0": 79,
+            "y0": 103,
+            "x1": 279,
+            "y1": 294
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 67,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 521,
+            "w": 328,
+            "h": 99
+          },
+          "figure": {
+            "x0": 78,
+            "y0": 103,
+            "x1": 281,
+            "y1": 297
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.67,
+          "f": 74,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 521,
+            "w": 328,
+            "h": 99
+          },
+          "figure": {
+            "x0": 67,
+            "y0": 111,
+            "x1": 300,
+            "y1": 345
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 83,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 463,
+            "w": 328,
+            "h": 157
+          },
+          "figure": {
+            "x0": 51,
+            "y0": 113,
+            "x1": 307,
+            "y1": 366
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.82,
+          "f": 91,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 463,
+            "w": 328,
+            "h": 157
+          },
+          "figure": {
+            "x0": 51,
+            "y0": 113,
+            "x1": 307,
+            "y1": 366
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 100,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 463,
+            "w": 328,
+            "h": 157
+          },
+          "figure": {
+            "x0": 68,
+            "y0": 116,
+            "x1": 287,
+            "y1": 335
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.97,
+          "f": 108,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 383,
+            "w": 328,
+            "h": 237
+          },
+          "figure": {
+            "x0": 89,
+            "y0": 119,
+            "x1": 270,
+            "y1": 298
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 111,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 383,
+            "w": 328,
+            "h": 237
+          },
+          "figure": {
+            "x0": 89,
+            "y0": 119,
+            "x1": 270,
+            "y1": 298
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 61375,
+      "initialRequests": 13,
+      "lcpMs": 48,
+      "set": "frames/mobile/",
+      "ext": "webp",
+      "initialFrameBytes": 29684,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 764888,
+      "framesFetched": 112,
+      "decodedMax": 21,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-320x568": {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 16,
+            "y": 473,
+            "w": 288,
+            "h": 76
+          },
+          "figure": {
+            "x0": 47,
+            "y0": 94,
+            "x1": 281,
+            "y1": 326
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.07,
+          "f": 8,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 16,
+            "y": 473,
+            "w": 288,
+            "h": 76
+          },
+          "figure": {
+            "x0": 94,
+            "y0": 100,
+            "x1": 231,
+            "y1": 318
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.1498,
+          "f": 17,
+          "beat": 1,
+          "dec": 21,
+          "card": {
+            "x": 16,
+            "y": 427,
+            "w": 288,
+            "h": 121
+          },
+          "figure": {
+            "x0": 63,
+            "y0": 101,
+            "x1": 263,
+            "y1": 320
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.22,
+          "f": 24,
+          "beat": 1,
+          "dec": 20,
+          "card": {
+            "x": 16,
+            "y": 427,
+            "w": 288,
+            "h": 121
+          },
+          "figure": {
+            "x0": 85,
+            "y0": 122,
+            "x1": 227,
+            "y1": 301
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.2998,
+          "f": 33,
+          "beat": 2,
+          "dec": 17,
+          "card": {
+            "x": 16,
+            "y": 449,
+            "w": 288,
+            "h": 99
+          },
+          "figure": {
+            "x0": 69,
+            "y0": 139,
+            "x1": 251,
+            "y1": 280
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.3699,
+          "f": 41,
+          "beat": 2,
+          "dec": 15,
+          "card": {
+            "x": 16,
+            "y": 449,
+            "w": 288,
+            "h": 99
+          },
+          "figure": {
+            "x0": 39,
+            "y0": 138,
+            "x1": 271,
+            "y1": 282
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 50,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 473,
+            "w": 288,
+            "h": 76
+          },
+          "figure": {
+            "x0": 37,
+            "y0": 134,
+            "x1": 283,
+            "y1": 277
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.5198,
+          "f": 58,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 473,
+            "w": 288,
+            "h": 76
+          },
+          "figure": {
+            "x0": 71,
+            "y0": 91,
+            "x1": 248,
+            "y1": 261
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.5999,
+          "f": 67,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 449,
+            "w": 288,
+            "h": 99
+          },
+          "figure": {
+            "x0": 69,
+            "y0": 91,
+            "x1": 250,
+            "y1": 264
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.6698,
+          "f": 74,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 449,
+            "w": 288,
+            "h": 99
+          },
+          "figure": {
+            "x0": 59,
+            "y0": 98,
+            "x1": 267,
+            "y1": 307
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.7499,
+          "f": 83,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 368,
+            "w": 288,
+            "h": 180
+          },
+          "figure": {
+            "x0": 46,
+            "y0": 100,
+            "x1": 273,
+            "y1": 325
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.82,
+          "f": 91,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 368,
+            "w": 288,
+            "h": 180
+          },
+          "figure": {
+            "x0": 46,
+            "y0": 100,
+            "x1": 273,
+            "y1": 325
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.8998,
+          "f": 100,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 368,
+            "w": 288,
+            "h": 180
+          },
+          "figure": {
+            "x0": 60,
+            "y0": 103,
+            "x1": 255,
+            "y1": 298
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.97,
+          "f": 108,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 311,
+            "w": 288,
+            "h": 237
+          },
+          "figure": {
+            "x0": 79,
+            "y0": 105,
+            "x1": 240,
+            "y1": 264
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 0.9999,
+          "f": 111,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 311,
+            "w": 288,
+            "h": 237
+          },
+          "figure": {
+            "x0": 79,
+            "y0": 105,
+            "x1": 240,
+            "y1": 264
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 61375,
+      "initialRequests": 13,
+      "lcpMs": 56,
+      "set": "frames/mobile/",
+      "ext": "webp",
+      "initialFrameBytes": 29684,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 754456,
+      "framesFetched": 109,
+      "decodedMax": 21,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-430x932": {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 16,
+            "y": 820,
+            "w": 398,
+            "h": 92
+          },
+          "figure": {
+            "x0": 30,
+            "y0": 155,
+            "x1": 414,
+            "y1": 535
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.0699,
+          "f": 8,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 16,
+            "y": 820,
+            "w": 398,
+            "h": 92
+          },
+          "figure": {
+            "x0": 106,
+            "y0": 165,
+            "x1": 331,
+            "y1": 521
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 17,
+          "beat": 1,
+          "dec": 21,
+          "card": {
+            "x": 16,
+            "y": 794,
+            "w": 398,
+            "h": 118
+          },
+          "figure": {
+            "x0": 56,
+            "y0": 167,
+            "x1": 384,
+            "y1": 525
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.2199,
+          "f": 24,
+          "beat": 1,
+          "dec": 20,
+          "card": {
+            "x": 16,
+            "y": 794,
+            "w": 398,
+            "h": 118
+          },
+          "figure": {
+            "x0": 93,
+            "y0": 200,
+            "x1": 325,
+            "y1": 494
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 33,
+          "beat": 2,
+          "dec": 17,
+          "card": {
+            "x": 16,
+            "y": 820,
+            "w": 398,
+            "h": 92
+          },
+          "figure": {
+            "x0": 65,
+            "y0": 229,
+            "x1": 364,
+            "y1": 459
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 41,
+          "beat": 2,
+          "dec": 15,
+          "card": {
+            "x": 16,
+            "y": 820,
+            "w": 398,
+            "h": 92
+          },
+          "figure": {
+            "x0": 17,
+            "y0": 227,
+            "x1": 397,
+            "y1": 463
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.4499,
+          "f": 50,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 820,
+            "w": 398,
+            "h": 92
+          },
+          "figure": {
+            "x0": 13,
+            "y0": 220,
+            "x1": 416,
+            "y1": 455
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.52,
+          "f": 58,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 820,
+            "w": 398,
+            "h": 92
+          },
+          "figure": {
+            "x0": 68,
+            "y0": 150,
+            "x1": 359,
+            "y1": 428
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.5999,
+          "f": 67,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 791,
+            "w": 398,
+            "h": 121
+          },
+          "figure": {
+            "x0": 66,
+            "y0": 150,
+            "x1": 363,
+            "y1": 433
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.67,
+          "f": 74,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 791,
+            "w": 398,
+            "h": 121
+          },
+          "figure": {
+            "x0": 50,
+            "y0": 161,
+            "x1": 390,
+            "y1": 503
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 83,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 719,
+            "w": 398,
+            "h": 193
+          },
+          "figure": {
+            "x0": 28,
+            "y0": 165,
+            "x1": 400,
+            "y1": 533
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.8199,
+          "f": 91,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 719,
+            "w": 398,
+            "h": 193
+          },
+          "figure": {
+            "x0": 28,
+            "y0": 165,
+            "x1": 400,
+            "y1": 533
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 100,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 719,
+            "w": 398,
+            "h": 193
+          },
+          "figure": {
+            "x0": 52,
+            "y0": 169,
+            "x1": 371,
+            "y1": 488
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.9699,
+          "f": 108,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 705,
+            "w": 398,
+            "h": 207
+          },
+          "figure": {
+            "x0": 83,
+            "y0": 173,
+            "x1": 346,
+            "y1": 434
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 111,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 705,
+            "w": 398,
+            "h": 207
+          },
+          "figure": {
+            "x0": 83,
+            "y0": 173,
+            "x1": 346,
+            "y1": 434
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 61375,
+      "initialRequests": 13,
+      "lcpMs": 64,
+      "set": "frames/mobile/",
+      "ext": "webp",
+      "initialFrameBytes": 29684,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 771846,
+      "framesFetched": 114,
+      "decodedMax": 21,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-1440x900": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 595,
+            "y0": 156,
+            "x1": 1395,
+            "y1": 744
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.07,
+          "f": 12,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 711,
+            "y0": 175,
+            "x1": 1374,
+            "y1": 740
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 25,
+          "beat": 1,
+          "dec": 13,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 561,
+            "y0": 183,
+            "x1": 1375,
+            "y1": 751
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.22,
+          "f": 37,
+          "beat": 1,
+          "dec": 12,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 705,
+            "y0": 234,
+            "x1": 1316,
+            "y1": 680
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 50,
+          "beat": 2,
+          "dec": 11,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 671,
+            "y0": 260,
+            "x1": 1288,
+            "y1": 639
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 62,
+          "beat": 2,
+          "dec": 12,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 566,
+            "y0": 256,
+            "x1": 1361,
+            "y1": 645
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 11,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 555,
+            "y0": 258,
+            "x1": 1385,
+            "y1": 643
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.52,
+          "f": 87,
+          "beat": 3,
+          "dec": 12,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 563,
+            "y0": 335,
+            "x1": 1393,
+            "y1": 564
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 11,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 570,
+            "y0": 329,
+            "x1": 1400,
+            "y1": 569
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.67,
+          "f": 112,
+          "beat": 4,
+          "dec": 12,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 670,
+            "y0": 204,
+            "x1": 1274,
+            "y1": 688
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 683,
+            "y0": 165,
+            "x1": 1275,
+            "y1": 749
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.82,
+          "f": 137,
+          "beat": 5,
+          "dec": 12,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 683,
+            "y0": 165,
+            "x1": 1275,
+            "y1": 749
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 150,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 50,
+            "y": 350,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 734,
+            "y0": 158,
+            "x1": 1223,
+            "y1": 643
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.97,
+          "f": 162,
+          "beat": 6,
+          "dec": 12,
+          "card": {
+            "x": 340,
+            "y": 640,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 796,
+            "y0": 146,
+            "x1": 1163,
+            "y1": 509
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 340,
+            "y": 640,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 796,
+            "y0": 146,
+            "x1": 1163,
+            "y1": 509
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 63309,
+      "initialRequests": 13,
+      "lcpMs": 60,
+      "set": "frames/desktop/",
+      "ext": "webp",
+      "initialFrameBytes": 42924,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 1149776,
+      "framesFetched": 123,
+      "decodedMax": 19,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-1920x1080": {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 810,
+            "y0": 188,
+            "x1": 1770,
+            "y1": 893
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.07,
+          "f": 12,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 950,
+            "y0": 210,
+            "x1": 1745,
+            "y1": 888
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 25,
+          "beat": 1,
+          "dec": 13,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 770,
+            "y0": 219,
+            "x1": 1746,
+            "y1": 902
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.22,
+          "f": 37,
+          "beat": 1,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 942,
+            "y0": 281,
+            "x1": 1676,
+            "y1": 816
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 50,
+          "beat": 2,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 902,
+            "y0": 312,
+            "x1": 1641,
+            "y1": 767
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 62,
+          "beat": 2,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 776,
+            "y0": 308,
+            "x1": 1730,
+            "y1": 774
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 762,
+            "y0": 309,
+            "x1": 1758,
+            "y1": 771
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.52,
+          "f": 87,
+          "beat": 3,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 771,
+            "y0": 402,
+            "x1": 1767,
+            "y1": 677
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 780,
+            "y0": 395,
+            "x1": 1776,
+            "y1": 683
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.67,
+          "f": 112,
+          "beat": 4,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 900,
+            "y0": 245,
+            "x1": 1625,
+            "y1": 825
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 915,
+            "y0": 198,
+            "x1": 1626,
+            "y1": 899
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.82,
+          "f": 137,
+          "beat": 5,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 915,
+            "y0": 198,
+            "x1": 1626,
+            "y1": 899
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 150,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 977,
+            "y0": 189,
+            "x1": 1563,
+            "y1": 771
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.97,
+          "f": 162,
+          "beat": 6,
+          "dec": 12,
+          "card": {
+            "x": 580,
+            "y": 813,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 1052,
+            "y0": 176,
+            "x1": 1491,
+            "y1": 611
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 580,
+            "y": 813,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 1052,
+            "y0": 176,
+            "x1": 1491,
+            "y1": 611
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 63309,
+      "initialRequests": 13,
+      "lcpMs": 56,
+      "set": "frames/desktop/",
+      "ext": "webp",
+      "initialFrameBytes": 42924,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 1149776,
+      "framesFetched": 123,
+      "decodedMax": 19,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-2560x1080": {
+      "viewport": {
+        "width": 2560,
+        "height": 1080
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 1080,
+            "y0": 70,
+            "x1": 2360,
+            "y1": 1010
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.07,
+          "f": 12,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 116
+          },
+          "figure": {
+            "x0": 1266,
+            "y0": 100,
+            "x1": 2326,
+            "y1": 1004
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 25,
+          "beat": 1,
+          "dec": 13,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 1026,
+            "y0": 112,
+            "x1": 2328,
+            "y1": 1022
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.22,
+          "f": 37,
+          "beat": 1,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 187
+          },
+          "figure": {
+            "x0": 1256,
+            "y0": 194,
+            "x1": 2234,
+            "y1": 908
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.3,
+          "f": 50,
+          "beat": 2,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 1202,
+            "y0": 236,
+            "x1": 2188,
+            "y1": 842
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 62,
+          "beat": 2,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 1034,
+            "y0": 230,
+            "x1": 2306,
+            "y1": 852
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 1016,
+            "y0": 232,
+            "x1": 2344,
+            "y1": 848
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.52,
+          "f": 87,
+          "beat": 3,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 1028,
+            "y0": 356,
+            "x1": 2356,
+            "y1": 722
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 1040,
+            "y0": 346,
+            "x1": 2368,
+            "y1": 730
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.67,
+          "f": 112,
+          "beat": 4,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 158
+          },
+          "figure": {
+            "x0": 1200,
+            "y0": 146,
+            "x1": 2166,
+            "y1": 920
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 1220,
+            "y0": 84,
+            "x1": 2168,
+            "y1": 1018
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.82,
+          "f": 137,
+          "beat": 5,
+          "dec": 12,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 1220,
+            "y0": 84,
+            "x1": 2168,
+            "y1": 1018
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 150,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 56,
+            "y": 440,
+            "w": 420,
+            "h": 259
+          },
+          "figure": {
+            "x0": 1302,
+            "y0": 72,
+            "x1": 2084,
+            "y1": 848
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.97,
+          "f": 162,
+          "beat": 6,
+          "dec": 12,
+          "card": {
+            "x": 900,
+            "y": 813,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 1402,
+            "y0": 54,
+            "x1": 1988,
+            "y1": 634
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 900,
+            "y": 813,
+            "w": 760,
+            "h": 224
+          },
+          "figure": {
+            "x0": 1402,
+            "y0": 54,
+            "x1": 1988,
+            "y1": 634
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 63309,
+      "initialRequests": 13,
+      "lcpMs": 68,
+      "set": "frames/desktop/",
+      "ext": "webp",
+      "initialFrameBytes": 42924,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 1149776,
+      "framesFetched": 123,
+      "decodedMax": 19,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-1024x768": {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 432,
+            "y0": 100,
+            "x1": 944,
+            "y1": 476
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.0701,
+          "f": 12,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 506,
+            "y0": 112,
+            "x1": 930,
+            "y1": 474
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.1499,
+          "f": 25,
+          "beat": 1,
+          "dec": 13,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 410,
+            "y0": 117,
+            "x1": 931,
+            "y1": 481
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.22,
+          "f": 37,
+          "beat": 1,
+          "dec": 12,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 502,
+            "y0": 150,
+            "x1": 894,
+            "y1": 435
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.2999,
+          "f": 50,
+          "beat": 2,
+          "dec": 11,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 481,
+            "y0": 166,
+            "x1": 875,
+            "y1": 409
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.37,
+          "f": 62,
+          "beat": 2,
+          "dec": 12,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 414,
+            "y0": 164,
+            "x1": 922,
+            "y1": 413
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 75,
+          "beat": 3,
+          "dec": 11,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 406,
+            "y0": 165,
+            "x1": 938,
+            "y1": 411
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.5199,
+          "f": 87,
+          "beat": 3,
+          "dec": 12,
+          "card": {
+            "x": 202,
+            "y": 630,
+            "w": 620,
+            "h": 115
+          },
+          "figure": {
+            "x0": 411,
+            "y0": 214,
+            "x1": 942,
+            "y1": 361
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.6,
+          "f": 100,
+          "beat": 4,
+          "dec": 11,
+          "card": {
+            "x": 202,
+            "y": 590,
+            "w": 620,
+            "h": 155
+          },
+          "figure": {
+            "x0": 416,
+            "y0": 210,
+            "x1": 947,
+            "y1": 364
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.6699,
+          "f": 112,
+          "beat": 4,
+          "dec": 12,
+          "card": {
+            "x": 202,
+            "y": 590,
+            "w": 620,
+            "h": 155
+          },
+          "figure": {
+            "x0": 480,
+            "y0": 130,
+            "x1": 866,
+            "y1": 440
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 125,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 202,
+            "y": 529,
+            "w": 620,
+            "h": 216
+          },
+          "figure": {
+            "x0": 488,
+            "y0": 106,
+            "x1": 867,
+            "y1": 479
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.8201,
+          "f": 137,
+          "beat": 5,
+          "dec": 12,
+          "card": {
+            "x": 202,
+            "y": 529,
+            "w": 620,
+            "h": 216
+          },
+          "figure": {
+            "x0": 488,
+            "y0": 106,
+            "x1": 867,
+            "y1": 479
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.8999,
+          "f": 150,
+          "beat": 5,
+          "dec": 11,
+          "card": {
+            "x": 202,
+            "y": 529,
+            "w": 620,
+            "h": 216
+          },
+          "figure": {
+            "x0": 521,
+            "y0": 101,
+            "x1": 834,
+            "y1": 411
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.97,
+          "f": 162,
+          "beat": 6,
+          "dec": 12,
+          "card": {
+            "x": 202,
+            "y": 522,
+            "w": 620,
+            "h": 223
+          },
+          "figure": {
+            "x0": 561,
+            "y0": 94,
+            "x1": 795,
+            "y1": 326
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 167,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 202,
+            "y": 522,
+            "w": 620,
+            "h": 223
+          },
+          "figure": {
+            "x0": 561,
+            "y0": 94,
+            "x1": 795,
+            "y1": 326
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 63309,
+      "initialRequests": 13,
+      "lcpMs": 60,
+      "set": "frames/desktop/",
+      "ext": "webp",
+      "initialFrameBytes": 42924,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 1144458,
+      "framesFetched": 122,
+      "decodedMax": 19,
+      "longTasks": 0,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    },
+    "vp-768x1024": {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "mode": "scrub",
+      "steps": {
+        "0": {
+          "p": 0,
+          "f": 0,
+          "beat": 0,
+          "dec": 13,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 112,
+            "y0": 56,
+            "x1": 676,
+            "y1": 613
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "7": {
+          "p": 0.07,
+          "f": 8,
+          "beat": 0,
+          "dec": 19,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 225,
+            "y0": 71,
+            "x1": 553,
+            "y1": 593
+          },
+          "overlap": false,
+          "title": "الـ testing بيبدأ مبعثر."
+        },
+        "15": {
+          "p": 0.15,
+          "f": 17,
+          "beat": 1,
+          "dec": 21,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 151,
+            "y0": 74,
+            "x1": 631,
+            "y1": 599
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "22": {
+          "p": 0.22,
+          "f": 24,
+          "beat": 1,
+          "dec": 20,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 205,
+            "y0": 122,
+            "x1": 545,
+            "y1": 553
+          },
+          "overlap": false,
+          "title": "الـ automation بيدّيله شكل ونظام."
+        },
+        "30": {
+          "p": 0.2999,
+          "f": 33,
+          "beat": 2,
+          "dec": 17,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 165,
+            "y0": 165,
+            "x1": 602,
+            "y1": 502
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "37": {
+          "p": 0.3699,
+          "f": 41,
+          "beat": 2,
+          "dec": 15,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 94,
+            "y0": 162,
+            "x1": 650,
+            "y1": 508
+          },
+          "overlap": false,
+          "title": "الـ AI بيسرّع، وإحنا بنراجع كل حاجة."
+        },
+        "45": {
+          "p": 0.45,
+          "f": 50,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 88,
+            "y0": 152,
+            "x1": 678,
+            "y1": 496
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "52": {
+          "p": 0.52,
+          "f": 58,
+          "beat": 3,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 169,
+            "y0": 48,
+            "x1": 594,
+            "y1": 457
+          },
+          "overlap": false,
+          "title": "الـ CI/CD بيشغّلها مع كل push."
+        },
+        "60": {
+          "p": 0.5999,
+          "f": 67,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 166,
+            "y0": 48,
+            "x1": 600,
+            "y1": 464
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "67": {
+          "p": 0.6699,
+          "f": 74,
+          "beat": 4,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 912,
+            "w": 736,
+            "h": 92
+          },
+          "figure": {
+            "x0": 142,
+            "y0": 65,
+            "x1": 640,
+            "y1": 566
+          },
+          "overlap": false,
+          "title": "ومع الـ AI والـ CI/CD يبقى لوب واحد متوصّل."
+        },
+        "75": {
+          "p": 0.75,
+          "f": 83,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 811,
+            "w": 736,
+            "h": 193
+          },
+          "figure": {
+            "x0": 110,
+            "y0": 71,
+            "x1": 656,
+            "y1": 610
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "82": {
+          "p": 0.82,
+          "f": 91,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 811,
+            "w": 736,
+            "h": 193
+          },
+          "figure": {
+            "x0": 110,
+            "y0": 71,
+            "x1": 656,
+            "y1": 610
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "90": {
+          "p": 0.9,
+          "f": 100,
+          "beat": 5,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 811,
+            "w": 736,
+            "h": 193
+          },
+          "figure": {
+            "x0": 145,
+            "y0": 77,
+            "x1": 613,
+            "y1": 545
+          },
+          "overlap": false,
+          "title": "9 فصول، 3 مراحل، 60 ساعة لايف."
+        },
+        "97": {
+          "p": 0.97,
+          "f": 108,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 819,
+            "w": 736,
+            "h": 185
+          },
+          "figure": {
+            "x0": 191,
+            "y0": 82,
+            "x1": 576,
+            "y1": 465
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        },
+        "100": {
+          "p": 1,
+          "f": 111,
+          "beat": 6,
+          "dec": 14,
+          "card": {
+            "x": 16,
+            "y": 819,
+            "w": 736,
+            "h": 185
+          },
+          "figure": {
+            "x0": 191,
+            "y0": 82,
+            "x1": 576,
+            "y1": 465
+          },
+          "overlap": false,
+          "title": "جاهز تبني اللوب ده بنفسك؟"
+        }
+      },
+      "shots": {},
+      "initialTransferBytes": 61375,
+      "initialRequests": 13,
+      "lcpMs": 52,
+      "set": "frames/mobile/",
+      "ext": "webp",
+      "initialFrameBytes": 29684,
+      "storyHeightVh": 7,
+      "minContrast": 6.48,
+      "afterTopFrame": 0,
+      "keyboardPageDownScrolled": true,
+      "frameBytesFetched": 777688,
+      "framesFetched": 115,
+      "decodedMax": 21,
+      "longTasks": 2,
+      "tabOrder": [
+        "skip|#after-story",
+        "lang|lang-toggle",
+        "btn|https://www.automatest.org/leveling-up",
+        "btn alt|https://m.me/automatest.training"
+      ],
+      "cls": 0,
+      "horizontalOverflow": false,
+      "errors": []
+    }
+  }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ui="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatest | الـ automation والـ AI والـ CI/CD في لوب واحد</title>
+<meta name="description" content="Prototype: scroll-linked story showing test automation, AI and CI/CD coming together as one connected quality loop. Local prototype, not published.">
+<script>
+/* before first paint: language + scroll-scrub layout (no layout shift); rolled back if the script never starts */
+(function(){try{var q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('as-ui');
+if(q==='en'||q==='ar'){var d=document.documentElement;d.setAttribute('data-ui',q);d.setAttribute('lang',q);d.setAttribute('dir',q==='ar'?'rtl':'ltr');}}catch(e){}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,st=/[?&]static=1/.test(location.search);
+if(!rm&&!st){document.documentElement.classList.add('scrub');setTimeout(function(){if(!window.__story)document.documentElement.classList.remove('scrub');},4000);}})();
+</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="story.css">
+<link rel="preload" as="image" type="image/webp" href="frames/desktop/000.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" type="image/webp" href="frames/mobile/000.webp" media="(max-aspect-ratio: 4/5)">
+</head>
+<body>
+<a class="skip" href="#after-story"><span lang="ar">تخطّي الأنيميشن</span><span lang="en">Skip the animation</span></a>
+
+<header class="top">
+  <img class="logo" src="assets/automatest-logo-wordmark.png" width="184" height="25" alt="Automatest">
+  <button class="lang" type="button" id="lang-toggle" aria-label="Switch language / غيّر اللغة">EN / عربي</button>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>
+      <span lang="ar">الـ <bdi lang="en">automation</bdi> والـ <bdi lang="en">AI</bdi> والـ <bdi lang="en">CI/CD</bdi>: لما يتجمعوا، الجودة بتبقى لوب واحد</span>
+      <span lang="en">Automation, AI and CI/CD: together, quality becomes one loop</span>
+    </h1>
+    <p>
+      <span lang="ar">اسكرول، وشوف الصورة الكبيرة بتتركّب قدامك.</span>
+      <span lang="en">Scroll and watch the bigger picture come together.</span>
+    </p>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-title">
+    <h2 id="story-title" class="sr-only"><span lang="ar">من اختبارات مبعثرة إلى لوب جودة واحد</span><span lang="en">From scattered tests to one connected quality loop</span></h2>
+    <div class="stage">
+      <!-- Static / no-JS / reduced-motion figure = the end state (last frame). Poster = first frame (LCP). WebP with JPG fallback. -->
+      <picture class="poster">
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="frames/mobile/000.webp">
+        <source media="(max-aspect-ratio: 4/5)" srcset="frames/mobile/000.jpg">
+        <source type="image/webp" srcset="frames/desktop/000.webp">
+        <img id="poster" src="frames/desktop/000.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="final">
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="frames/mobile/111.webp">
+        <source media="(max-aspect-ratio: 4/5)" srcset="frames/mobile/111.jpg">
+        <source type="image/webp" srcset="frames/desktop/167.webp">
+        <img src="frames/desktop/167.jpg" width="1280" height="720" alt="A closed loop of nine connected nodes around a gear: automation, AI and CI/CD working as one cycle." loading="lazy" decoding="async">
+      </picture>
+      <canvas id="canvas" aria-hidden="true"></canvas>
+
+      <ol class="beats">
+        <li class="beat" data-from="0" data-to="0.1429">
+          
+          <h3><span lang="ar">الـ <bdi lang="en">testing</bdi> بيبدأ مبعثر.</span><span lang="en">Testing starts scattered.</span></h3>
+          <p><span lang="ar">اختبارات هنا وهناك، من غير نظام يربطها.</span><span lang="en">Checks here and there, with nothing tying them together.</span></p>
+        </li>
+        <li class="beat" data-from="0.1429" data-to="0.2857">
+          
+          <h3><span lang="ar">الـ <bdi lang="en">automation</bdi> بيدّيله شكل ونظام.</span><span lang="en">Automation gives it structure.</span></h3>
+          <p><span lang="ar">نبني الأساس بإيدينا الأول: <bdi lang="en">framework</bdi> واضح وسهل في الصيانة.</span><span lang="en">We build the foundation by hand first: a clear, maintainable framework.</span></p>
+        </li>
+        <li class="beat" data-from="0.2857" data-to="0.4286">
+          
+          <h3><span lang="ar">الـ <bdi lang="en">AI</bdi> بيسرّع، وإحنا بنراجع كل حاجة.</span><span lang="en">AI speeds it up. We review all of it.</span></h3>
+          <p><span lang="ar">على الـ <bdi lang="en">docs</bdi> وعلى تشغيل حقيقي.</span><span lang="en">Checked against the docs and a real run.</span></p>
+        </li>
+        <li class="beat" data-from="0.4286" data-to="0.5714">
+          
+          <h3><span lang="ar">الـ <bdi lang="en">CI/CD</bdi> بيشغّلها مع كل <bdi lang="en">push</bdi>.</span><span lang="en">CI/CD runs it on every push.</span></h3>
+          <p><span lang="ar">الـ <bdi lang="en">suite</bdi> بتشتغل أوتوماتيك مع كل <bdi lang="en">push</bdi>.</span><span lang="en">Your suite runs automatically on every push.</span></p>
+        </li>
+        <li class="beat" data-from="0.5714" data-to="0.7143">
+          
+          <h3><span lang="ar">ومع الـ <bdi lang="en">AI</bdi> والـ <bdi lang="en">CI/CD</bdi> يبقى لوب واحد متوصّل.</span><span lang="en">Add AI and CI/CD, and it becomes one connected loop.</span></h3>
+          <p><span lang="ar">نبني، نختبر، نراجع، نشغّل، ونتعلّم، ونكرر.</span><span lang="en">Build, test, review, run, learn, repeat.</span></p>
+        </li>
+        <li class="beat" data-from="0.7143" data-to="0.94">
+          
+          <h3><span lang="ar">9 فصول، 3 مراحل، 60 ساعة لايف.</span><span lang="en">9 chapters. 3 phases. 60 live hours.</span></h3>
+          <p><span lang="ar">نظبط العقلية، ندخل في العمق، نجرّب.</span><span lang="en">Mindset, deep dive, experimentation.</span></p>
+          <ul class="legend">
+            <li><i class="dot amber"></i><span lang="ar">نظبط العقلية <bdi lang="en">Ch 0–3</bdi></span><span lang="en">Mindset · Ch 0–3</span></li>
+            <li><i class="dot blue"></i><span lang="ar">ندخل في العمق <bdi lang="en">Ch 4–7</bdi></span><span lang="en">Deep dive · Ch 4–7</span></li>
+            <li><i class="dot red"></i><span lang="ar">نجرّب <bdi lang="en">Ch 8</bdi></span><span lang="en">Experimentation · Ch 8</span></li>
+          </ul>
+        </li>
+        <li class="beat beat-final" data-from="0.94" data-to="1.001">
+          <img class="beat-logo" src="assets/automatest-logo-wordmark.png" width="228" height="31" alt="Automatest">
+          <h3><span lang="ar">جاهز تبني اللوب ده بنفسك؟</span><span lang="en">Ready to build this loop yourself?</span></h3>
+          <p><span lang="ar">9 فصول في 3 مراحل، 60 ساعة أونلاين لايف على 10 أيام.</span><span lang="en">9 chapters in 3 phases, 60 live online hours over 10 days.</span></p>
+          <p class="cta beat-cta">
+            <a class="btn" href="https://www.automatest.org/leveling-up" tabindex="-1"><span lang="ar">شوف المحتوى بالتفصيل</span><span lang="en">See the full content</span></a>
+            <a class="btn alt" href="https://m.me/automatest.training" tabindex="-1"><span lang="ar">كلّمنا على ماسنجر</span><span lang="en">Talk to us on Messenger</span></a>
+          </p>
+        </li>
+      </ol>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    </div>
+  </section>
+
+  <section class="after" id="after-story">
+    <h2><span lang="ar">الكورس باختصار</span><span lang="en">The course at a glance</span></h2>
+    <p><span lang="ar">9 فصول في 3 مراحل، 60 ساعة أونلاين لايف على 10 أيام (الجمعة والسبت، 5 ويك إندز). كل حاجة بنعملها بإيدينا الأول، وبعدين نستخدم الـ <bdi lang="en">AI</bdi> عشان نسرّع ونراجع كل حاجة بيطلعها على الـ <bdi lang="en">docs</bdi> وعلى تشغيل حقيقي.</span><span lang="en">9 chapters in 3 phases, 60 live online hours over 10 days (Fridays and Saturdays, 5 weekends). We do everything by hand first, then use AI to speed up and review everything it produces against the docs and a real run.</span></p>
+    <p class="cta">
+      <a class="btn" href="https://www.automatest.org/leveling-up"><span lang="ar">شوف المحتوى بالتفصيل</span><span lang="en">See the full content</span></a>
+      <a class="btn alt" href="https://m.me/automatest.training"><span lang="ar">كلّمنا على ماسنجر</span><span lang="en">Talk to us on Messenger</span></a>
+    </p>
+    <p class="fine"><span lang="ar">التفاصيل والمدد ممكن تتغير.</span><span lang="en">Details and durations may change.</span></p>
+  </section>
+</main>
+<script src="story.js" defer></script>
+</body>
+</html>
