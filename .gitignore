@@ -7,3 +7,8 @@ screenshots/contact-v2.png
 screenshots/results-v2.json
 screenshots/live-*
 tools/gen_frames.py
+screenshots/phones-*
+screenshots/lc-*
+screenshots/results-lc.json
+screenshots/results-phones-*.json
+screenshots/fold-sheet*
