@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qc-and-e2e:
+    name: Frame QC, Fault-Injection & Playwright E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python QC dependencies
+        run: python3 -m pip install --no-cache-dir "numpy>=1.26,<3" "pillow>=10.2,<12" "opencv-python-headless>=4.9,<6"
+
+      - name: Run Frame QC gate (tools/qc.py)
+        run: python3 tools/qc.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install matched Playwright Chromium
+        run: npx playwright-core install chromium --with-deps
+
+      - name: Run Playwright fault-injection & multi-viewport E2E suites
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/http-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          READY=0
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8765/index.html >/dev/null; then READY=1; break; fi
+            sleep 0.25
+          done
+          if [ "$READY" -ne 1 ]; then
+            echo "ERROR: local HTTP server failed to bind on 127.0.0.1:8765"
+            cat /tmp/http-server.log
+            exit 1
+          fi
+          USE_PLAYWRIGHT_CHROMIUM=1 BASE=http://127.0.0.1:8765/ node tools/fault-test.js
+          USE_PLAYWRIGHT_CHROMIUM=1 BASE=http://127.0.0.1:8765/ OUT_DIR=/tmp/ci-screenshots node tools/test.js
+
+      - name: Upload E2E report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-e2e-results
+          path: /tmp/ci-screenshots
+          if-no-files-found: ignore

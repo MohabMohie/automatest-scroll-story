@@ -293,56 +293,29 @@ def node_state(A, B, t_g, tt, dmax, b=0, nid=''):
     return dict(x=x, y=y, r=lerp(A["r"], B["r"], te) * pulse, col=col, a=alpha, 
                 tick=lerp(A["tick"], B["tick"], te), hole=lerp(A["hole"], B["hole"], te), te=te)
 
-def render(args):
-    name, cfg, K, meta, f, F = args
-    W, H, fpb = cfg["W"], cfg["H"], cfg["fpb"]
+def _frame_geometry(cfg, K, f):
+    fpb = cfg["fpb"]
     b = min(f // fpb, BEATS - 1); i = f - b * fpb
     t = i / fpb if b < BEATS - 1 else i / (fpb - 1)
     A, B = K[b], K[b + 1]
-    S = SS
-    img = Image.new("RGB", (W * S, H * S), WASH)
-    d = ImageDraw.Draw(img)
-    gtime = f / (F - 1)
-    m = min(W, H)
-    # slow background gears (logo motif), opposite directions
-    gear(d, 0.10 * W * S / S, 0.90 * H, 0.24 * m, 10, MIST, 0.46, gtime * 1.1, S) if False else None
-    gear(d, 0.08 * W, 0.92 * H, 0.26 * m, 10, MIST, 0.46, gtime * 2.2, S)
-    gear(d, 0.93 * W, 0.08 * H, 0.17 * m, 8, MIST, 0.46, -gtime * 3.0, S)
-    # window: hold the first/last 6 % of each beat so keyframes are still on screen
-    tt = clamp((t - 0.06) / 0.88) if b < BEATS - 1 else clamp(t / 0.55)   # last beat: motion first, then hold so the CTA card never overlaps a moving ring
+    tt = clamp((t - 0.06) / 0.88) if b < BEATS - 1 else clamp(t / 0.55)
     dmax = max(n["dly"] for n in B["nodes"].values())
-    # dashes (beat 1)
-    dash_a = lerp(A["dash"], B["dash"], ease(tt))
-    if dash_a > 0.01:
-        c = mix(WASH, DIM, 0.55 * dash_a)
-        for (p, q) in meta["dashes"]:
-            L = math.hypot(q[0] - p[0], q[1] - p[1]); n = max(1, int(L / 14))
-            for s in range(0, n, 2):
-                u0, u1 = s / n, min(1, (s + 1) / n)
-                rline(d, (lerp(p[0], q[0], u0), lerp(p[1], q[1], u0)), (lerp(p[0], q[0], u1), lerp(p[1], q[1], u1)), 3.0, c, S)
-    # nodes
-    ns = {}
-    arrive = {}
-    for nid in A["nodes"]:
-        ns[nid] = node_state(A["nodes"][nid], B["nodes"][nid], t, tt, dmax, b, nid)
-    # beat-3 pulse as amber nodes arrive
+    ns = {nid: node_state(A["nodes"][nid], B["nodes"][nid], t, tt, dmax, b, nid) for nid in A["nodes"]}
     if b == 2:
         for nid in ns:
             if nid.startswith("a"):
                 j = int(nid[1:]); u = clamp((tt - 0.70 - 0.03 * j) / 0.22)
                 ns[nid]["r"] *= 1 + 0.18 * math.sin(math.pi * u)
-    # hub
-    hu = ease(clamp((tt - 0.5) / 0.5)) if b == 4 else ease(tt)   # hub gear only grows once the ring nodes have arrived (no stray dot mid-beat)
+    hu = ease(clamp((tt - 0.5) / 0.5)) if b == 4 else ease(tt)
     hub = dict(cx=lerp(A["hub"]["cx"], B["hub"]["cx"], ease(tt)), cy=lerp(A["hub"]["cy"], B["hub"]["cy"], ease(tt)), r=lerp(A["hub"]["r"], B["hub"]["r"], hu))
-    # edges
-    dbg = []
+    edges = []
     keys = list(dict.fromkeys(list(A["edges"].keys()) + list(B["edges"].keys())))
     for (a, c) in keys:
         ea, eb = A["edges"].get((a, c)), B["edges"].get((a, c))
         base = ea or eb
         pa = ea["p"] if ea else 0.0; pb = eb["p"] if eb else 0.0
         if pb >= pa: p = lerp(pa, pb, ease(clamp((tt - GROW0.get(b, 0.70)) / (1 - GROW0.get(b, 0.70)))))
-        else: p = pa      # leaving connections fade out in place (no shrinking sticks dangling from nodes)
+        else: p = pa
         fade = 1.0 - ease(clamp(tt / 0.30)) if pb < pa else 1.0
         if p <= 0.003 or fade <= 0.04: continue
         w = lerp((ea or eb)["w"], (eb or ea)["w"], ease(tt)); ca, cb = (ea or eb)["col"], (eb or ea)["col"]; col = snapmix(ca, cb, tt, b)
@@ -354,14 +327,48 @@ def render(args):
         if c == "hub": continue
         p1 = (ns[c]["x"], ns[c]["y"])
         tip = (lerp(p0[0], p1[0], p), lerp(p0[1], p1[1], p))
-        # fade edges whose endpoints are fading
         al = min(ns[a]["a"] if a != "hub" else 1.0, ns[c]["a"]) * fade
         vis = min(math.hypot(tip[0] - p0[0], tip[1] - p0[1]), math.hypot(p1[0] - p0[0], p1[1] - p0[1]) - ns[c]["r"]) - (ns[a]["r"] if a != "hub" else 0.0)
-        if (p < 0.999 and 0 < vis < max(1.5 * w, 3.0)) or (p >= 0.999 and a != "hub" and vis < 3.0): continue      # no sub-3px line fragments: nodes that nearly touch simply touch
+        if (p < 0.999 and 0 < vis < max(1.5 * w, 3.0)) or (p >= 0.999 and a != "hub" and vis < 3.0): continue
+        row = [a, c, round(p, 4), round(al, 3), round(math.hypot(p1[0] - p0[0], p1[1] - p0[1]), 2),
+               round(ns[a]["r"] if a != "hub" else hub["r"], 2), round(ns[c]["r"], 2), round(w, 2), bool(base["arrow"])]
+        edges.append((p0, p1, tip, w, col, al, p, bool(base["arrow"]), row))
+    return b, t, tt, A, B, ns, hub, edges
+
+
+def frame_edges(cfg, K, f):
+    """Compute QC edge debug rows for frame f without rasterizing."""
+    return [e[-1] for e in _frame_geometry(cfg, K, f)[-1]]
+
+
+def render(args):
+    name, cfg, K, meta, f, F = args
+    W, H, fpb = cfg["W"], cfg["H"], cfg["fpb"]
+    b, t, tt, A, B, ns, hub, edges = _frame_geometry(cfg, K, f)
+    S = SS
+    img = Image.new("RGB", (W * S, H * S), WASH)
+    d = ImageDraw.Draw(img)
+    gtime = f / (F - 1)
+    m = min(W, H)
+    # slow background gears (logo motif), opposite directions
+    gear(d, 0.10 * W * S / S, 0.90 * H, 0.24 * m, 10, MIST, 0.46, gtime * 1.1, S) if False else None
+    gear(d, 0.08 * W, 0.92 * H, 0.26 * m, 10, MIST, 0.46, gtime * 2.2, S)
+    gear(d, 0.93 * W, 0.08 * H, 0.17 * m, 8, MIST, 0.46, -gtime * 3.0, S)
+    # dashes (beat 1)
+    dash_a = lerp(A["dash"], B["dash"], ease(tt))
+    if dash_a > 0.01:
+        c = mix(WASH, DIM, 0.55 * dash_a)
+        for (p, q) in meta["dashes"]:
+            L = math.hypot(q[0] - p[0], q[1] - p[1]); n = max(1, int(L / 14))
+            for s in range(0, n, 2):
+                u0, u1 = s / n, min(1, (s + 1) / n)
+                rline(d, (lerp(p[0], q[0], u0), lerp(p[1], q[1], u0)), (lerp(p[0], q[0], u1), lerp(p[1], q[1], u1)), 3.0, c, S)
+    # edges
+    dbg = []
+    for p0, p1, tip, w, col, al, p, arrow, row in edges:
         rline(d, p0, tip, w, mix(WASH, col, clamp(al)), S)
-        dbg.append([a, c, round(p, 4), round(al, 3), round(math.hypot(p1[0] - p0[0], p1[1] - p0[1]), 2),
-                    round(ns[a]["r"] if a != "hub" else hub["r"], 2), round(ns[c]["r"], 2), round(w, 2), bool(base["arrow"])])
-        if base["arrow"] and p > 0.97:
+        dbg.append(row)
+        if arrow and p > 0.97:
             chevron(d, p0, p1, meta["lw"] * 3.0, GREY, S)
     # nodes on top
     for nid, n in ns.items():

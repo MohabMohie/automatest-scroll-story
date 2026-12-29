@@ -9,10 +9,25 @@ from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import render_frames as R
 
-ROOT = R.ROOT; FR = ROOT / "frames"
+ROOT = R.ROOT; FR = ROOT / "frames"; QC_DIR = ROOT / "tools" / "_qc"
+QC_DIR.mkdir(parents=True, exist_ok=True)
 rep = {"fail": [], "warn": [], "sets": {}}
 def fail(m): rep["fail"].append(m); print("FAIL", m)
 def warn(m): rep["warn"].append(m); print("WARN", m)
+
+def ensure_qc_inputs(name, cfg, K, meta):
+    """Regenerate gitignored lossless keyframe references and edge metadata on fresh checkouts."""
+    fpb = cfg["fpb"]; F = fpb * R.BEATS
+    for k in range(8):
+        p = QC_DIR / f"{name}-K{k}.png"
+        if not p.exists():
+            f_idx = F - 1 if k == 7 else k * fpb
+            _, img, _ = R.render((name, cfg, K, meta, f_idx, F))
+            img.save(p)
+    ep = QC_DIR / f"edges-{name}.json"
+    if not ep.exists():
+        edges = {str(f): R.frame_edges(cfg, K, f) for f in range(F)}
+        ep.write_text(json.dumps(edges))
 
 EXPECT = {  # keyframe -> {colour name: count}
     0: dict(dim=18), 1: dict(dim=18), 2: dict(blue=18), 3: dict(blue=18, amber=6), 4: dict(blue=18, amber=6, red=5),
@@ -28,6 +43,7 @@ def colname(c):
 for name, cfg in R.SETS.items():
     out = {}
     K, meta = R.build_states(cfg)
+    ensure_qc_inputs(name, cfg, K, meta)
     W, H, fpb = cfg["W"], cfg["H"], cfg["fpb"]; F = fpb * R.BEATS
     # ---- budgets
     for ext in ("webp", "jpg"):
