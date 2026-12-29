@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F172A">
 <title>Automatest | الـ automation والـ AI والـ CI/CD في لوب واحد</title>
 <meta name="description" content="Prototype: scroll-linked story showing test automation, AI and CI/CD coming together as one connected quality loop. Local prototype, not published.">
 <script>
@@ -14,8 +17,9 @@ if(!rm&&!st){document.documentElement.classList.add('scrub');setTimeout(function
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="story.css">
-<link rel="preload" as="image" type="image/webp" href="frames/desktop/000.webp" media="(min-aspect-ratio: 4/5)">
-<link rel="preload" as="image" type="image/webp" href="frames/mobile/000.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="assets/automatest-logo-wordmark.png" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="frames/desktop/000.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="frames/mobile/000.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 </head>
 <body>
 <a class="skip" href="#after-story"><span lang="ar">تخطّي الأنيميشن</span><span lang="en">Skip the animation</span></a>
@@ -42,15 +46,15 @@ if(!rm&&!st){document.documentElement.classList.add('scrub');setTimeout(function
     <div class="stage">
       <!-- Static / no-JS / reduced-motion figure = the end state (last frame). Poster = first frame (LCP). WebP with JPG fallback. -->
       <picture class="poster">
-        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="frames/mobile/000.webp">
-        <source media="(max-aspect-ratio: 4/5)" srcset="frames/mobile/000.jpg">
-        <source type="image/webp" srcset="frames/desktop/000.webp">
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="frames/mobile/000.webp" width="540" height="960">
+        <source media="(max-aspect-ratio: 4/5)" srcset="frames/mobile/000.jpg" width="540" height="960">
+        <source type="image/webp" srcset="frames/desktop/000.webp" width="1280" height="720">
         <img id="poster" src="frames/desktop/000.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
       </picture>
       <picture class="final">
-        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="frames/mobile/111.webp">
-        <source media="(max-aspect-ratio: 4/5)" srcset="frames/mobile/111.jpg">
-        <source type="image/webp" srcset="frames/desktop/167.webp">
+        <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset="frames/mobile/111.webp" width="540" height="960">
+        <source media="(max-aspect-ratio: 4/5)" srcset="frames/mobile/111.jpg" width="540" height="960">
+        <source type="image/webp" srcset="frames/desktop/167.webp" width="1280" height="720">
         <img src="frames/desktop/167.jpg" width="1280" height="720" alt="A closed loop of nine connected nodes around a gear: automation, AI and CI/CD working as one cycle." loading="lazy" decoding="async">
       </picture>
       <canvas id="canvas" aria-hidden="true"></canvas>

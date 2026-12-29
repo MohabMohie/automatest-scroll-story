@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tools/test.js",
+    "test:fault": "node tools/fault-test.js"
   },
   "keywords": [],
   "author": "",
