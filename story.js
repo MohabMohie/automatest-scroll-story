@@ -16,17 +16,42 @@
   };
   window.__story = state;
 
-  function setUi(ui) {
+  var tg = document.getElementById('lang-toggle');
+  var storyEl = document.getElementById('story');
+  var onScrollHook = null;
+
+  function setUi(ui, preserveScroll) {
+    var prevTop = (preserveScroll && storyEl) ? storyEl.offsetTop : null;
+    var prevY = preserveScroll ? window.scrollY : 0;
     root.setAttribute('data-ui', ui);
     root.setAttribute('lang', ui);
     root.setAttribute('dir', ui === 'ar' ? 'rtl' : 'ltr');
-    try { localStorage.setItem('as-ui', ui); } catch (e) {}
+    document.title = ui === 'en'
+      ? 'Automatest | Automation, AI and CI/CD in one loop'
+      : 'Automatest | الـ automation والـ AI والـ CI/CD في لوب واحد';
+    if (tg) {
+      tg.setAttribute('aria-label', ui === 'en'
+        ? 'EN / عربي: Switch language to Arabic / التبديل إلى العربية'
+        : 'EN / عربي: Switch language to English / التبديل إلى الإنجليزية');
+    }
+    if (preserveScroll) {
+      try { localStorage.setItem('as-ui', ui); } catch (e) {}
+    }
+    if (prevTop !== null && storyEl) {
+      var delta = storyEl.offsetTop - prevTop;
+      if (delta !== 0 && prevY >= prevTop - 1) {
+        var targetY = Math.max(0, prevY + delta);
+        if (Math.abs(window.scrollY - targetY) > 1) {
+          window.scrollTo(0, targetY);
+        }
+      }
+      if (onScrollHook) onScrollHook();
+    }
   }
   var saved = qs.get('lang');
   try { saved = saved || localStorage.getItem('as-ui'); } catch (e) {}
-  if (saved === 'en' || saved === 'ar') setUi(saved);
-  var tg = document.getElementById('lang-toggle');
-  if (tg) tg.addEventListener('click', function () { setUi(root.getAttribute('data-ui') === 'ar' ? 'en' : 'ar'); });
+  setUi(saved === 'en' ? 'en' : 'ar', false);
+  if (tg) tg.addEventListener('click', function () { setUi(root.getAttribute('data-ui') === 'ar' ? 'en' : 'ar', true); });
 
   var rmQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   if ((rmQuery && rmQuery.matches) || qs.get('static') === '1') {
@@ -295,6 +320,7 @@
 
   function teardownToStatic() {
     stopped = true;
+    onScrollHook = null;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
     root.classList.remove('scrub');
     state.mode = 'static';
@@ -333,6 +359,7 @@
         posterImg.addEventListener('load', tryPaintPoster, { once: true });
       }
 
+      onScrollHook = onScroll;
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
       fetchFrame(0).then(function (bmp) { if (!stopped && bmp && inflight.size < CONCURRENCY) fetchFrame(N - 1); });

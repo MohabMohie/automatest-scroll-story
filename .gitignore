@@ -1,4 +1,7 @@
 node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
 tools/_qc/
 screenshots/v1/
 *.log
