@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Adversarial QC for the procedurally rendered frames. Exit code 1 on any FAIL.
-Checks: budgets, exact node counts per keyframe (image-based hole counting + model), exact brand hexes,
-palette purity, figure stays inside the safe box (so text cards never overlap), no pops between frames,
-keyframe joins, WebP/JPG parity. Writes tools/_qc/qc-report.json and frames/figure-bbox.json."""
-import json, math, pathlib, sys
+Checks: repo hygiene (zero tracked __pycache__/.pyc), manifest parity, 100% WebP/JPG file-set &
+dimension parity, renderer determinism, budgets, exact node counts per keyframe (image-based hole
+counting + model), exact brand hexes, palette purity, figure stays inside the safe box (so text cards
+never overlap), no pops between frames, keyframe joins, WebP/JPG visual parity. Writes
+tools/_qc/qc-report.json and frames/figure-bbox.json."""
+import json, math, pathlib, re, subprocess, sys
 import numpy as np, cv2
 from PIL import Image
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -11,9 +13,75 @@ import render_frames as R
 
 ROOT = R.ROOT; FR = ROOT / "frames"; QC_DIR = ROOT / "tools" / "_qc"
 QC_DIR.mkdir(parents=True, exist_ok=True)
-rep = {"fail": [], "warn": [], "sets": {}}
+rep = {"fail": [], "warn": [], "hygiene": {}, "manifest": {}, "sets": {}}
 def fail(m): rep["fail"].append(m); print("FAIL", m)
 def warn(m): rep["warn"].append(m); print("WARN", m)
+
+def check_repo_hygiene():
+    """Verify zero tracked Python bytecode artifacts when running inside a git repository."""
+    try:
+        probe = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-inside-work-tree"], capture_output=True, text=True)
+    except FileNotFoundError:
+        rep["hygiene"] = {"skipped": "git executable not found"}
+        return
+    if probe.returncode != 0 or probe.stdout.strip() != "true":
+        rep["hygiene"] = {"skipped": "not a git checkout"}
+        return
+    proc = subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "ls-files", "-z"], capture_output=True, text=True)
+    if proc.returncode != 0:
+        fail(f"hygiene: git ls-files failed ({proc.stderr.strip()})")
+        return
+    tracked_pyc = [
+        p for p in proc.stdout.split("\0") if p
+        and re.search(r"(^|/)__pycache__/|\.py[cod]$|\$py\.class$", p, re.IGNORECASE)
+    ]
+    rep["hygiene"] = {"tracked_bytecode": tracked_pyc}
+    if tracked_pyc:
+        fail(f"hygiene: tracked Python bytecode artifacts found: {tracked_pyc}")
+
+def check_manifest():
+    """Verify frames/manifest.json matches render_frames.SETS and BEATS exactly."""
+    mp = FR / "manifest.json"
+    if not mp.exists():
+        fail("manifest: frames/manifest.json is missing")
+        return None
+    man = json.loads(mp.read_text())
+    if man.get("beats") != R.BEATS:
+        fail(f"manifest: beats {man.get('beats')} != {R.BEATS}")
+    msets = man.get("sets", {})
+    if set(msets.keys()) != set(R.SETS.keys()):
+        fail(f"manifest: sets {sorted(msets)} != {sorted(R.SETS)}")
+    for name, cfg in R.SETS.items():
+        s = msets.get(name, {})
+        exp_F = cfg["fpb"] * R.BEATS
+        expected = dict(
+            w=cfg["W"], h=cfg["H"], count=exp_F, path=f"frames/{name}/",
+            ext="webp", fallbackExt="jpg", pad=3, fpb=cfg["fpb"], box=list(cfg["box"]),
+        )
+        for k, v in expected.items():
+            if s.get(k) != v:
+                fail(f"manifest[{name}].{k}: {s.get(k)!r} != {v!r}")
+    rep["manifest"] = {"beats": man.get("beats"), "sets": sorted(msets.keys())}
+    return man
+
+def check_determinism(name, cfg, K, meta):
+    """Verify build_states() and render() produce strictly deterministic outputs across keyframes & transition beats."""
+    fpb = cfg["fpb"]; F = fpb * R.BEATS
+    K2, meta2 = R.build_states(cfg)
+    if K != K2 or meta != meta2:
+        fail(f"{name}: non-deterministic build_states() output")
+        return False
+    check_frames = sorted({0, fpb // 2, 3 * fpb + fpb // 2, F - 1})
+    for f_idx in check_frames:
+        _, img1, dbg1 = R.render((name, cfg, K, meta, f_idx, F))
+        _, img2, dbg2 = R.render((name, cfg, K, meta, f_idx, F))
+        if dbg1 != dbg2 or not np.array_equal(np.array(img1), np.array(img2)):
+            fail(f"{name}: non-deterministic render() output on frame {f_idx}")
+            return False
+    return True
+
+check_repo_hygiene()
+check_manifest()
 
 def ensure_qc_inputs(name, cfg, K, meta):
     """Regenerate gitignored lossless keyframe references and edge metadata on fresh checkouts."""
@@ -44,13 +112,49 @@ for name, cfg in R.SETS.items():
     out = {}
     K, meta = R.build_states(cfg)
     ensure_qc_inputs(name, cfg, K, meta)
+    out["deterministic"] = check_determinism(name, cfg, K, meta)
     W, H, fpb = cfg["W"], cfg["H"], cfg["fpb"]; F = fpb * R.BEATS
-    # ---- budgets
+    # ---- 100% file-set parity, dimensions & budgets
+    expected_stems = {f"{f:03d}" for f in range(F)}
+    stray_files = sorted(
+        p.name for p in (FR / name).iterdir()
+        if p.is_file() and p.suffix.lower() not in (".webp", ".jpg")
+    )
+    if stray_files:
+        fail(f"{name}: unexpected non-frame file(s) in frames/{name}/: {stray_files[:5]}")
+    stems = {}
     for ext in ("webp", "jpg"):
-        sizes = [(FR / name / f"{f:03d}.{ext}").stat().st_size for f in range(F)]
-        out[ext] = dict(frames=len(sizes), total=sum(sizes), avg=int(sum(sizes) / len(sizes)), max=max(sizes))
+        found = sorted((FR / name).glob(f"*.{ext}"))
+        stems[ext] = {p.stem for p in found}
+        missing = sorted(expected_stems - stems[ext])
+        extra = sorted(stems[ext] - expected_stems)
+        if missing: fail(f"{name}.{ext}: missing {len(missing)} frame(s), e.g. {missing[:5]}")
+        if extra: fail(f"{name}.{ext}: unexpected extra frame(s) {extra[:5]}")
+        sizes = []
+        bad_dims = []
+        for f in range(F):
+            fp = FR / name / f"{f:03d}.{ext}"
+            if not fp.exists(): continue
+            sz = fp.stat().st_size
+            if sz <= 0:
+                fail(f"{name}: empty frame {fp.name}")
+                continue
+            sizes.append(sz)
+            try:
+                with Image.open(fp) as im_chk:
+                    if im_chk.size != (W, H):
+                        bad_dims.append((fp.name, im_chk.size))
+            except (OSError, Image.UnidentifiedImageError) as exc:
+                fail(f"{name}: unreadable frame {fp.name} ({exc})")
+                continue
+        if bad_dims: fail(f"{name}.{ext}: wrong dimensions {bad_dims[:3]} != {(W, H)}")
+        out[ext] = dict(frames=len(sizes), total=sum(sizes), avg=int(sum(sizes) / max(1, len(sizes))), max=max(sizes, default=0))
+    if stems["webp"] != stems["jpg"]:
+        fail(f"{name}: webp/jpg stem parity mismatch ({len(stems['webp'])} webp vs {len(stems['jpg'])} jpg)")
+    out["webp_jpg_parity_count"] = len(stems["webp"] & stems["jpg"])
     b = BUDGET[name]
     if out["webp"]["frames"] != b["frames"]: fail(f"{name}: frame count {out['webp']['frames']} != {b['frames']}")
+    if out["jpg"]["frames"] != b["frames"]: fail(f"{name}: jpg frame count {out['jpg']['frames']} != {b['frames']}")
     if out["webp"]["avg"] > b["avg"]: fail(f"{name}: avg webp {out['webp']['avg']} > {b['avg']}")
     if out["webp"]["total"] > b["total"]: fail(f"{name}: total webp {out['webp']['total']} > {b['total']}")
     # ---- keyframes: counts + colours
@@ -119,9 +223,22 @@ for name, cfg in R.SETS.items():
     bl, bt, br, bb = [v for v in meta["box"]]
     tol = 0.005
     sb = (bl - tol * W, bt - tol * H, br + tol * W, bb + tol * H)
-    boxes = []; prev = None; diffs = []
+    boxes = []; prev = None; diffs = []; parity_diffs = {}
     for f in range(F):
-        a = np.array(Image.open(FR / name / f"{f:03d}.webp").convert("RGB")).astype(int)
+        wp = FR / name / f"{f:03d}.webp"
+        jp = FR / name / f"{f:03d}.jpg"
+        if not wp.exists():
+            boxes.append(None)
+            continue
+        with Image.open(wp) as wf:
+            a = np.array(wf.convert("RGB")).astype(int)
+        if jp.exists():
+            with Image.open(jp) as jf:
+                ja = np.array(jf.convert("RGB")).astype(int)
+            d_val = float(np.abs(a - ja).mean())
+            parity_diffs[f] = round(d_val, 3)
+            if d_val > 1.5:
+                fail(f"{name}: webp/jpg visual mismatch on frame {f:03d}: {d_val:.2f}")
         dw = np.abs(a - np.array(R.WASH)).sum(axis=2); dm = np.abs(a - np.array(R.MIST)).sum(axis=2)
         m = np.minimum(dw, dm) > 45          # not background wash, not the mist background gears
         # drop the two background gears: they are mist (diff small) so already excluded
@@ -132,23 +249,30 @@ for name, cfg in R.SETS.items():
             fail(f"{name} frame {f}: figure bbox {bbx} outside safe box {[round(v) for v in sb]}")
         if prev is not None: diffs.append(float(np.abs(a - prev).mean()))
         prev = a
-    med = float(np.median(diffs)); mx = max(diffs)
-    out["pops"] = dict(median=round(med, 4), max=round(mx, 4), worst_frame=int(np.argmax(diffs)) + 1)
+    med = float(np.median(diffs)) if diffs else 0.0; mx = max(diffs, default=0.0)
+    out["pops"] = dict(median=round(med, 4), max=round(mx, 4), worst_frame=(int(np.argmax(diffs)) + 1) if diffs else 0)
     # a pop = a single step much larger than BOTH neighbours (a smooth bell of motion is fine)
     pops = [i + 1 for i in range(1, len(diffs) - 1) if diffs[i] > 2.0 * max(diffs[i - 1], diffs[i + 1]) + 0.8]
     out["pops"]["pop_frames"] = pops
     if pops: fail(f"{name}: frame-to-frame pops at {pops}")
-    # ---- keyframe join (frame at beat start == K_b) + webp/jpg parity
-    for kf in range(0, R.BEATS):
-        im = np.array(Image.open(ROOT / "tools" / "_qc" / f"{name}-K{kf}.png").convert("RGB")).astype(int)
-        w = np.array(Image.open(FR / name / f"{kf * fpb:03d}.webp").convert("RGB")).astype(int)
+    # ---- keyframe join (frame at beat start == K_b, plus final K7 == F-1) + 100% webp/jpg visual parity
+    for kf in range(0, R.BEATS + 1):
+        f_idx = F - 1 if kf == R.BEATS else kf * fpb
+        wp = FR / name / f"{f_idx:03d}.webp"
+        if not wp.exists():
+            continue
+        with Image.open(ROOT / "tools" / "_qc" / f"{name}-K{kf}.png") as im_f:
+            im = np.array(im_f.convert("RGB")).astype(int)
+        with Image.open(wp) as w_f:
+            w = np.array(w_f.convert("RGB")).astype(int)
         e = float(np.abs(im - w).mean())
-        if e > 1.0: fail(f"{name}: webp of K{kf} deviates {e:.2f} from lossless")
-    j = np.abs(np.array(Image.open(FR / name / "050.webp").convert("RGB")).astype(int) - np.array(Image.open(FR / name / "050.jpg").convert("RGB")).astype(int)).mean()
-    out["webp_vs_jpg_mean_abs_diff"] = round(float(j), 3)
-    if j > 1.5: fail(f"{name}: webp/jpg mismatch {j:.2f}")
+        if e > 1.0: fail(f"{name}: webp of K{kf} (frame {f_idx}) deviates {e:.2f} from lossless")
+    out["webp_vs_jpg_mean_abs_diff"] = parity_diffs.get(50)
+    out["webp_vs_jpg_max_mean_abs_diff"] = max(parity_diffs.values(), default=None)
+    out["webp_vs_jpg_checked_frames"] = len(parity_diffs)
     rep["sets"][name] = out
-    (FR / "figure-bbox.json").write_text(json.dumps({**(json.loads((FR / "figure-bbox.json").read_text()) if (FR / "figure-bbox.json").exists() else {}), name: boxes}))
+    if len(boxes) == F and None not in boxes:
+        (FR / "figure-bbox.json").write_text(json.dumps({**(json.loads((FR / "figure-bbox.json").read_text()) if (FR / "figure-bbox.json").exists() else {}), name: boxes}))
 # ---------------------------------------------------------------- v3 checks: solid fills inside the palette, lines not compressed/stubby, group size
 PCTS = [0, 7, 15, 22, 30, 37, 45, 52, 60, 67, 75, 82, 90, 97, 100]
 def sample_frames(F): return {p: int(p * (F - 1) / 100 + 0.5) for p in PCTS}
@@ -207,7 +331,10 @@ for name, cfg in R.SETS.items():
     dbg = json.loads((ROOT / "tools" / "_qc" / f"edges-{name}.json").read_text())
     bad_frames = []; stub_runs = {}; stub_sample = []
     for f in range(F):
-        img = np.array(Image.open(FR / name / f"{f:03d}.webp").convert("RGB"))
+        wp = FR / name / f"{f:03d}.webp"
+        if not wp.exists(): continue
+        with Image.open(wp) as wf:
+            img = np.array(wf.convert("RGB"))
         nb, ex = offpalette_blobs(img)
         if nb: bad_frames.append(f)
         if nb and f in sset: fail(f"{name} frame {f} (sample): {nb} solid off-palette region(s), e.g. rgb{ex}")
@@ -265,7 +392,10 @@ for name, cfg in R.SETS.items():
     F = cfg["fpb"] * R.BEATS; smp = sample_frames(F); sset = set(smp.values())
     gf = {}
     for f in range(F):
-        g = ghost_blobs(np.array(Image.open(FR / name / f"{f:03d}.webp").convert("RGB")))
+        wp = FR / name / f"{f:03d}.webp"
+        if not wp.exists(): continue
+        with Image.open(wp) as wf:
+            g = ghost_blobs(np.array(wf.convert("RGB")))
         if g: gf[f] = g
     run = best = 0; prev = -9; at = None
     for f in sorted(gf):

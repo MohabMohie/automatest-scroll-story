@@ -42,6 +42,21 @@ function auditBannedHexes() {
   }
 }
 
+function auditResponsiveCss() {
+  const css = fs.readFileSync(path.join(ROOT, 'story.css'), 'utf8');
+  const requiredTokens = [
+    'env(safe-area-inset-bottom',
+    'inset-inline',
+    'inset-block-end',
+    'padding-inline',
+    'margin-inline',
+    'text-align: start',
+  ];
+  for (const tok of requiredTokens) {
+    if (!css.includes(tok)) issue(`caliber-v2.1 [R01..R05]: missing ${tok} in story.css`);
+  }
+}
+
 function lum(c) { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); }
 const ratio = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05); };
 const parseRgb = c => (c.match(/[\d.]+/g) || []).map(Number);
@@ -124,6 +139,48 @@ async function run(browser, name, ctxOpts, o = {}) {
     if (darkCheck.langBorder !== 'rgb(100, 116, 139)') issue(`${name}: dark interactive border expected rgb(100, 116, 139), got ${darkCheck.langBorder}`);
   }
 
+  // Header Automatest wordmark + language toggle ergonomics & touch targets ([R01]..[R05])
+  const chromeGeo = await page.evaluate(() => {
+    const overlap = (a, b) => !(a.right <= b.left + 0.5 || a.left >= b.right - 0.5 || a.bottom <= b.top + 0.5 || a.top >= b.bottom - 0.5);
+    const logo = document.querySelector('.top .logo');
+    const lang = document.getElementById('lang-toggle');
+    const h1 = document.querySelector('.intro h1');
+    const lr = logo.getBoundingClientRect();
+    const br = lang.getBoundingClientRect();
+    const hr = h1.getBoundingClientRect();
+    const gap = Math.max(br.left - lr.right, lr.left - br.right);
+    const afterBtns = [...document.querySelectorAll('.after .btn')].map(e => {
+      const r = e.getBoundingClientRect();
+      return { w: Math.round(r.width), h: Math.round(r.height) };
+    });
+    return {
+      dir: getComputedStyle(document.documentElement).direction,
+      gap: Math.round(gap),
+      logo: { l: Math.round(lr.left), r: Math.round(lr.right), w: Math.round(lr.width), h: Math.round(lr.height), b: Math.round(lr.bottom) },
+      lang: { l: Math.round(br.left), r: Math.round(br.right), w: Math.round(br.width), h: Math.round(br.height), b: Math.round(br.bottom) },
+      logoOverlapLang: overlap(lr, br),
+      logoOverlapH1: overlap(lr, hr),
+      langOverlapH1: overlap(br, hr),
+      afterBtns,
+    };
+  });
+  r.chromeGeo = chromeGeo;
+  if (chromeGeo.logoOverlapLang || chromeGeo.gap < 8) {
+    issue(`${name}: header wordmark/lang-toggle collision or crowding (gap=${chromeGeo.gap}px)`);
+  }
+  if (chromeGeo.logoOverlapH1 || chromeGeo.langOverlapH1) {
+    issue(`${name}: header collides with .intro h1 (${JSON.stringify(chromeGeo)})`);
+  }
+  if (chromeGeo.lang.w < 44 || chromeGeo.lang.h < 44) {
+    issue(`${name}: #lang-toggle touch target < 44px (${chromeGeo.lang.w}x${chromeGeo.lang.h})`);
+  }
+  if (chromeGeo.lang.h > 54) {
+    issue(`${name}: #lang-toggle wrapped onto multiple lines (h=${chromeGeo.lang.h}px)`);
+  }
+  for (const b of chromeGeo.afterBtns) {
+    if (b.w < 44 || b.h < 44) issue(`${name}: .after .btn touch target < 44px (${b.w}x${b.h})`);
+  }
+
   // Page chrome & intro/after contrast audit across ALL modes (scrub, static, reduced-motion, no-js, Light & Dark)
   const pageColors = await page.evaluate(() => {
     const bodyBg = getComputedStyle(document.body).backgroundColor;
@@ -188,10 +245,29 @@ async function run(browser, name, ctxOpts, o = {}) {
           const st = window.__story; const cv = document.getElementById('canvas');
           const cr = cv.getBoundingClientRect(); const cs = getComputedStyle(cv);
           const on = document.querySelector('.beat.on');
-          let card = null, fits = true, tabLeak = 0;
+          let card = null, fits = true, tabLeak = 0, wordmarkCollision = false, smallBtns = [];
+          const overlaps = (a, b) => !(a.right <= b.left + 0.5 || a.left >= b.right - 0.5 || a.bottom <= b.top + 0.5 || a.top >= b.bottom - 0.5);
           if (on) {
             const rc = on.getBoundingClientRect(); card = { x: rc.left, y: rc.top, w: rc.width, h: rc.height };
-            fits = rc.top >= 0 && rc.bottom <= innerHeight && rc.left >= 0 && rc.right <= innerWidth + 0.5 && on.scrollHeight <= on.clientHeight + 1;
+            fits = rc.top >= 0 && rc.bottom <= innerHeight && rc.left >= 0 && rc.right <= innerWidth + 0.5
+              && on.scrollHeight <= on.clientHeight + 1 && on.scrollWidth <= on.clientWidth + 1;
+            const topLogo = document.querySelector('.top .logo');
+            if (topLogo) {
+              const tlr = topLogo.getBoundingClientRect();
+              if (tlr.bottom > 0 && tlr.top < innerHeight && overlaps(rc, tlr)) wordmarkCollision = true;
+            }
+            const beatLogo = on.querySelector('.beat-logo');
+            if (beatLogo && getComputedStyle(beatLogo).display !== 'none') {
+              const blr = beatLogo.getBoundingClientRect();
+              if (blr.left < rc.left - 0.5 || blr.right > rc.right + 0.5 || blr.top < rc.top - 0.5 || blr.bottom > rc.bottom + 0.5) wordmarkCollision = true;
+              on.querySelectorAll('h3, p, .beat-cta').forEach(el => {
+                if (overlaps(blr, el.getBoundingClientRect())) wordmarkCollision = true;
+              });
+            }
+            on.querySelectorAll('.beat-cta .btn').forEach(btn => {
+              const br = btn.getBoundingClientRect();
+              if (br.width < 44 || br.height < 44) smallBtns.push({ w: Math.round(br.width), h: Math.round(br.height) });
+            });
           }
           let minFont = 99; if (on) on.querySelectorAll('h3, p, .legend li, .btn, span').forEach(e => { if (e.offsetParent !== null && e.innerText && e.innerText.trim()) minFont = Math.min(minFont, parseFloat(getComputedStyle(e).fontSize)); });
           document.querySelectorAll('.beat:not(.on) a').forEach(a => { if (a.tabIndex >= 0) tabLeak++; });
@@ -204,7 +280,7 @@ async function run(browser, name, ctxOpts, o = {}) {
           const ctx2 = cv.getContext('2d'); const d = ctx2.getImageData(0, 0, cv.width, cv.height).data; let nonwash = 0;
           for (let i = 0; i < d.length; i += 4 * 37) if (Math.abs(d[i] - 242) + Math.abs(d[i + 1] - 247) + Math.abs(d[i + 2] - 252) > 45) nonwash++;
           const pos = (cs.objectPosition || '50% 50%').split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : 0.5);
-          return { minFont, p: st.progress, f: st.frame, beat: st.beat, dec: st.decoded, card, fits, tabLeak, colors, nonwash,
+          return { minFont, p: st.progress, f: st.frame, beat: st.beat, dec: st.decoded, card, fits, tabLeak, wordmarkCollision, smallBtns, colors, nonwash,
                    cr: { x: cr.left, y: cr.top, w: cr.width, h: cr.height }, fit: cs.objectFit, pos, cw: cv.width, ch: cv.height,
                    dir: getComputedStyle(document.documentElement).direction, beatText: on ? on.querySelector('h3').innerText.trim() : null };
         }, { N });
@@ -214,6 +290,8 @@ async function run(browser, name, ctxOpts, o = {}) {
         if (!s.card) issue(`${name} @${pc}%: no active card`);
         r.minFont = Math.min(r.minFont || 99, s.minFont); if (s.minFont < 11) issue(`${name} @${pc}%: text too small (${s.minFont}px)`);
         if (s.card && !s.fits) issue(`${name} @${pc}%: card clipped/overflowing ${JSON.stringify(s.card)}`);
+        if (s.wordmarkCollision) issue(`${name} @${pc}%: beat caption collides with Automatest wordmark`);
+        if (s.smallBtns.length) issue(`${name} @${pc}%: beat CTA touch target < 44px ${JSON.stringify(s.smallBtns)}`);
         if (s.tabLeak) issue(`${name} @${pc}%: ${s.tabLeak} focusable link(s) inside hidden cards`);
         if (s.nonwash < 3) issue(`${name} @${pc}%: canvas looks blank`);
         const bb = BB[key][s.f];
@@ -267,7 +345,7 @@ async function run(browser, name, ctxOpts, o = {}) {
   }
   r.cls = await page.evaluate(() => +window.__cls.toFixed(4));
   if (r.cls > 0.05) issue(`${name}: CLS ${r.cls} > 0.05`);
-  r.horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+  r.horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   if (r.horizontalOverflow) issue(`${name}: horizontal overflow`);
   r.errors = errs; if (errs.length) issue(`${name}: console/page errors ${JSON.stringify(errs).slice(0, 200)}`);
   results.runs[name] = r;
@@ -292,9 +370,281 @@ const PHONES = [
 ];
 const M = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA_IPHONE };
 const M375 = { viewport: { width: 375, height: 667 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA_IPHONE };
+const M320 = { viewport: { width: 320, height: 568 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA_IPHONE };
+const BILINGUAL_PCTS = [0, 15, 30, 45, 60, 75, 97, 100];
+
+async function runBilingualToggleJourney(browser, name, ctxOpts) {
+  const ctx = await browser.newContext(ctxOpts);
+  const page = await ctx.newPage();
+  const errs = [];
+  page.on('pageerror', e => errs.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await page.addInitScript(() => {
+    window.__cls = 0;
+    try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
+  });
+  await page.goto(BASE, { waitUntil: 'load' });
+  await page.waitForFunction(() => window.__story && window.__story.ready && window.__story.draws >= 1, null, { timeout: 6000 });
+
+  const r = { viewport: ctxOpts.viewport, colorScheme: ctxOpts.colorScheme || 'light', headerToggle: {}, beats: {} };
+  const checkHeader = async (expectedLang) => {
+    const h = await page.evaluate(() => {
+      const overlap = (a, b) => !(a.right <= b.left + 0.5 || a.left >= b.right - 0.5 || a.bottom <= b.top + 0.5 || a.top >= b.bottom - 0.5);
+      const html = document.documentElement;
+      const logo = document.querySelector('.top .logo').getBoundingClientRect();
+      const lang = document.getElementById('lang-toggle');
+      const br = lang.getBoundingClientRect();
+      const h1 = document.querySelector('.intro h1').getBoundingClientRect();
+      const sw = html.scrollWidth, cw = html.clientWidth;
+      return {
+        ui: html.getAttribute('data-ui'), langAttr: html.getAttribute('lang'), dir: html.getAttribute('dir'),
+        computedDir: getComputedStyle(html).direction,
+        hasPressed: lang.hasAttribute('aria-pressed'), ariaLabel: lang.getAttribute('aria-label') || '',
+        sw, cw, gap: Math.round(Math.max(br.left - logo.right, logo.left - br.right)),
+        logoLeft: Math.round(logo.left), langLeft: Math.round(br.left),
+        langW: Math.round(br.width), langH: Math.round(br.height),
+        logoOverlapLang: overlap(logo, br), logoOverlapH1: overlap(logo, h1), langOverlapH1: overlap(br, h1),
+      };
+    });
+    const expDir = expectedLang === 'ar' ? 'rtl' : 'ltr';
+    if (h.ui !== expectedLang || h.langAttr !== expectedLang || h.dir !== expDir || h.computedDir !== expDir) {
+      issue(`${name} header(${expectedLang}): direction/lang mismatch ${JSON.stringify(h)}`);
+    }
+    if (h.hasPressed) {
+      issue(`${name} header(${expectedLang}): #lang-toggle should not combine aria-pressed with dynamic action aria-label`);
+    }
+    if (!h.ariaLabel.includes('EN / عربي')) {
+      issue(`${name} header(${expectedLang}): aria-label missing WCAG 2.5.3 visible label "EN / عربي"`);
+    }
+    const expTargetLang = expectedLang === 'ar' ? 'English' : 'Arabic';
+    if (!h.ariaLabel.includes(expTargetLang)) {
+      issue(`${name} header(${expectedLang}): aria-label "${h.ariaLabel}" should describe switching to ${expTargetLang}`);
+    }
+    if (h.sw > h.cw) issue(`${name} header(${expectedLang}): horizontal overflow scrollWidth=${h.sw} > clientWidth=${h.cw}`);
+    if (h.logoOverlapLang || h.gap < 8) issue(`${name} header(${expectedLang}): wordmark/toggle crowding gap=${h.gap}px`);
+    if (h.logoOverlapH1 || h.langOverlapH1) issue(`${name} header(${expectedLang}): header collides with intro heading`);
+    if (h.langW < 44 || h.langH < 44) issue(`${name} header(${expectedLang}): #lang-toggle < 44px (${h.langW}x${h.langH})`);
+    if (h.langH > 54) issue(`${name} header(${expectedLang}): #lang-toggle wrapped to multiple lines (h=${h.langH}px)`);
+    // Verify RTL/LTR logical flex reversal of header logo vs toggle
+    if (expectedLang === 'ar' && h.logoLeft <= h.langLeft) issue(`${name} header(ar): expected RTL logo right of toggle`);
+    if (expectedLang === 'en' && h.logoLeft >= h.langLeft) issue(`${name} header(en): expected LTR logo left of toggle`);
+    return h;
+  };
+
+  // Real user pointer clicks at top of page: AR -> EN -> AR
+  r.headerToggle.arInitial = await checkHeader('ar');
+  await page.click('#lang-toggle');
+  await page.waitForTimeout(100);
+  r.headerToggle.enAfterClick = await checkHeader('en');
+  await page.click('#lang-toggle');
+  await page.waitForTimeout(100);
+  r.headerToggle.arAfterBackClick = await checkHeader('ar');
+
+  const key = await page.evaluate(() => window.__story.set.includes('mobile') ? 'mobile' : 'desktop');
+  const seenBeats = new Set();
+
+  for (const pc of BILINGUAL_PCTS) {
+    const geo = await page.evaluate(() => { const s = document.getElementById('story'); return { H: s.offsetHeight, top: s.offsetTop, vh: innerHeight }; });
+    await page.evaluate(y => window.scrollTo(0, y), geo.top + (pc / 100) * (geo.H - geo.vh));
+    await page.waitForTimeout(550);
+
+    const inspectBeat = async (expectedLang) => {
+      const s = await page.evaluate((expLang) => {
+        const overlaps = (a, b) => !(a.right <= b.left + 0.5 || a.left >= b.right - 0.5 || a.bottom <= b.top + 0.5 || a.top >= b.bottom - 0.5);
+        const html = document.documentElement;
+        const st = window.__story;
+        const cv = document.getElementById('canvas');
+        const cr = cv.getBoundingClientRect();
+        const cs = getComputedStyle(cv);
+        const on = document.querySelector('.beat.on');
+        const otherLang = expLang === 'ar' ? 'en' : 'ar';
+        let card = null, fits = false, wordmarkCollision = false, smallBtns = [], hiddenLeak = 0, minFont = 99, textAlign = null, renderedAlignOk = false, h3Text = '', pText = '';
+        if (on) {
+          const rc = on.getBoundingClientRect();
+          card = { x: rc.left, y: rc.top, w: rc.width, h: rc.height };
+          fits = rc.top >= 0 && rc.bottom <= innerHeight + 0.5 && rc.left >= 0 && rc.right <= innerWidth + 0.5
+            && on.scrollHeight <= on.clientHeight + 1 && on.scrollWidth <= on.clientWidth + 1;
+          textAlign = getComputedStyle(on).textAlign;
+          const h3 = on.querySelector('h3'), p = on.querySelector('p');
+          h3Text = h3 ? h3.innerText.trim() : '';
+          pText = p ? p.innerText.trim() : '';
+          // Verify actual rendered text alignment by grouping Range client rects into true visual lines (handles <bdi> inline runs)
+          const activeH3Span = h3 && h3.querySelector(`span[lang="${expLang}"]`);
+          if (activeH3Span) {
+            const h3Rect = h3.getBoundingClientRect();
+            const rng = document.createRange();
+            rng.selectNodeContents(activeH3Span);
+            const rects = [...rng.getClientRects()].filter(rr => rr.width > 1 && rr.height > 1);
+            if (rects.length) {
+              const lines = [];
+              for (const rr of rects) {
+                const ln = lines.find(l => Math.abs(l.top - rr.top) < 6);
+                if (ln) { ln.left = Math.min(ln.left, rr.left); ln.right = Math.max(ln.right, rr.right); }
+                else lines.push({ top: rr.top, left: rr.left, right: rr.right });
+              }
+              lines.sort((a, b) => a.top - b.top);
+              const lastLine = lines[lines.length - 1];
+              const distL = Math.abs(lastLine.left - h3Rect.left);
+              const distR = Math.abs(h3Rect.right - lastLine.right);
+              if (on.classList.contains('beat-final')) {
+                renderedAlignOk = textAlign === 'center' && Math.abs(distL - distR) <= 4;
+              } else if (expLang === 'ar') {
+                renderedAlignOk = textAlign === 'start' && distR <= 3 && distR <= distL + 2;
+              } else {
+                renderedAlignOk = textAlign === 'start' && distL <= 3 && distL <= distR + 2;
+              }
+            }
+          }
+          on.querySelectorAll(`span[lang="${otherLang}"]`).forEach(sp => {
+            if (getComputedStyle(sp).display !== 'none') hiddenLeak++;
+          });
+          on.querySelectorAll('h3, p, .legend li, .btn, span').forEach(el => {
+            if (el.offsetParent !== null && el.innerText && el.innerText.trim()) {
+              minFont = Math.min(minFont, parseFloat(getComputedStyle(el).fontSize));
+            }
+          });
+          const topLogo = document.querySelector('.top .logo');
+          if (topLogo) {
+            const tlr = topLogo.getBoundingClientRect();
+            if (tlr.bottom > 0 && tlr.top < innerHeight && overlaps(rc, tlr)) wordmarkCollision = true;
+          }
+          const beatLogo = on.querySelector('.beat-logo');
+          if (beatLogo && getComputedStyle(beatLogo).display !== 'none') {
+            const blr = beatLogo.getBoundingClientRect();
+            if (blr.left < rc.left - 0.5 || blr.right > rc.right + 0.5 || blr.top < rc.top - 0.5 || blr.bottom > rc.bottom + 0.5) wordmarkCollision = true;
+            on.querySelectorAll('h3, p, .beat-cta').forEach(el => {
+              if (overlaps(blr, el.getBoundingClientRect())) wordmarkCollision = true;
+            });
+          }
+          on.querySelectorAll('.beat-cta .btn').forEach(btn => {
+            const br = btn.getBoundingClientRect();
+            if (br.width < 44 || br.height < 44) smallBtns.push({ w: Math.round(br.width), h: Math.round(br.height) });
+          });
+        }
+        const bodyBg = getComputedStyle(document.body).backgroundColor;
+        const cardBg = on ? getComputedStyle(on).backgroundColor : bodyBg;
+        const colors = on ? [...on.querySelectorAll('h3, p, .legend li, .btn')].map(el => {
+          const c = getComputedStyle(el);
+          return { fg: c.color, bg: c.backgroundColor, parentBg: cardBg, baseBg: bodyBg, t: el.className || el.tagName };
+        }) : [];
+        const pos = (cs.objectPosition || '50% 50%').split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : 0.5);
+        return {
+          sw: html.scrollWidth, cw: html.clientWidth,
+          ui: html.getAttribute('data-ui'), dir: getComputedStyle(html).direction,
+          beat: st.beat, frame: st.frame, isFinal: !!(on && on.classList.contains('beat-final')),
+          card, fits, wordmarkCollision, smallBtns, hiddenLeak, minFont, textAlign, renderedAlignOk, h3Text, pText, colors,
+          cr: { x: cr.left, y: cr.top, w: cr.width, h: cr.height }, fit: cs.objectFit, pos, cwCv: cv.width, chCv: cv.height,
+        };
+      }, expectedLang);
+
+      const expDir = expectedLang === 'ar' ? 'rtl' : 'ltr';
+      if (s.sw > s.cw) issue(`${name} @${pc}% (${expectedLang}): horizontal overflow scrollWidth=${s.sw} > clientWidth=${s.cw}`);
+      if (s.ui !== expectedLang || s.dir !== expDir) issue(`${name} @${pc}% (${expectedLang}): wrong ui/dir (${s.ui}/${s.dir})`);
+      if (!s.card || !s.fits) issue(`${name} @${pc}% (${expectedLang}): beat card missing or clipped ${JSON.stringify(s.card)}`);
+      if (!s.h3Text || !s.pText) issue(`${name} @${pc}% (${expectedLang}): empty beat caption`);
+      if (s.hiddenLeak > 0) issue(`${name} @${pc}% (${expectedLang}): ${s.hiddenLeak} inactive-language spans still visible`);
+      if (s.minFont < 12) issue(`${name} @${pc}% (${expectedLang}): caption font too small (${s.minFont}px < 12px)`);
+      if (s.wordmarkCollision) issue(`${name} @${pc}% (${expectedLang}): caption collides with Automatest wordmark`);
+      if (s.smallBtns.length) issue(`${name} @${pc}% (${expectedLang}): CTA touch target < 44px ${JSON.stringify(s.smallBtns)}`);
+      if (s.isFinal && s.textAlign !== 'center') {
+        issue(`${name} @${pc}% (${expectedLang}): final beat expected textAlign center, got ${s.textAlign}`);
+      }
+      if (!s.renderedAlignOk) {
+        issue(`${name} @${pc}% (${expectedLang}): rendered text alignment mismatch (isFinal=${s.isFinal}, textAlign=${s.textAlign}, dir=${s.dir})`);
+      }
+      const bb = BB[key][s.frame];
+      if (bb && s.card) {
+        const sc = s.fit === 'contain' ? Math.min(s.cr.w / s.cwCv, s.cr.h / s.chCv) : Math.max(s.cr.w / s.cwCv, s.cr.h / s.chCv);
+        const dw = s.cwCv * sc, dh = s.chCv * sc, ox = s.cr.x + (s.cr.w - dw) * s.pos[0], oy = s.cr.y + (s.cr.h - dh) * s.pos[1];
+        const fb = { x0: ox + bb[0] * sc, y0: oy + bb[1] * sc, x1: ox + bb[2] * sc, y1: oy + bb[3] * sc };
+        const m = 6, c = s.card;
+        if (!(c.x + c.w + m < fb.x0 || c.x - m > fb.x1 || c.y + c.h + m < fb.y0 || c.y - m > fb.y1)) {
+          issue(`${name} @${pc}% (${expectedLang}): beat card overlaps figure (card ${JSON.stringify(c)}, fig ${JSON.stringify(fb)})`);
+        }
+      }
+      checkContrastItems(name, `@${pc}%-${expectedLang}`, s.colors, r);
+      seenBeats.add(s.beat);
+      return { beat: s.beat, frame: s.frame, sw: s.sw, cw: s.cw, minFont: s.minFont, textAlign: s.textAlign, h3: s.h3Text };
+    };
+
+    const arInfo = await inspectBeat('ar');
+    // Toggle live AR -> EN mid-story via trusted keyboard activation without losing active beat or clipping
+    await page.evaluate(() => document.getElementById('lang-toggle').focus({ preventScroll: true }));
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(120);
+    const enInfo = await inspectBeat('en');
+    if (arInfo.beat !== enInfo.beat) {
+      issue(`${name} @${pc}%: beat jumped on AR->EN toggle (${arInfo.beat} -> ${enInfo.beat})`);
+    }
+    // Toggle live EN -> AR back via trusted keyboard activation
+    await page.keyboard.press('Enter');
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.waitForTimeout(120);
+    const arBack = await inspectBeat('ar');
+    if (arBack.beat !== arInfo.beat) {
+      issue(`${name} @${pc}%: beat jumped on EN->AR toggle (${enInfo.beat} -> ${arBack.beat})`);
+    }
+    r.beats[pc] = { ar: arInfo, en: enInfo };
+  }
+
+  if (seenBeats.size !== 7) issue(`${name}: expected all 7 beats covered, saw ${seenBeats.size} (${[...seenBeats].join(',')})`);
+  r.cls = await page.evaluate(() => +window.__cls.toFixed(4));
+  if (r.cls > 0.05) issue(`${name}: CLS ${r.cls} > 0.05`);
+
+  // Verify asymmetric physical safe-area insets (both left-heavy and right-heavy) protect sticky bottom controls and stay physically pinned in BOTH RTL and LTR
+  if (ctxOpts.viewport.width <= 430) {
+    const safeCheck = await page.evaluate(() => {
+      const html = document.documentElement;
+      const measure = () => {
+        const mr = document.querySelector('.meter').getBoundingClientRect();
+        const cr = document.querySelector('.beat.on').getBoundingClientRect();
+        return {
+          dir: html.getAttribute('dir'),
+          meterBottomGap: Math.round(innerHeight - mr.bottom),
+          cardBottomGap: Math.round(innerHeight - cr.bottom),
+          cardLeft: Math.round(cr.left),
+          cardRightGap: Math.round(innerWidth - cr.right),
+        };
+      };
+      html.style.setProperty('--safe-bottom', '34px');
+      html.style.setProperty('--safe-left', '44px');
+      html.style.setProperty('--safe-right', '0px');
+      const leftHeavyRtl = measure();
+      document.getElementById('lang-toggle').click();
+      const leftHeavyLtr = measure();
+      html.style.setProperty('--safe-left', '0px');
+      html.style.setProperty('--safe-right', '44px');
+      const rightHeavyLtr = measure();
+      document.getElementById('lang-toggle').click();
+      const rightHeavyRtl = measure();
+      html.style.removeProperty('--safe-bottom');
+      html.style.removeProperty('--safe-left');
+      html.style.removeProperty('--safe-right');
+      return { leftHeavyRtl, leftHeavyLtr, rightHeavyLtr, rightHeavyRtl };
+    });
+    r.safeAreaCheck = safeCheck;
+    for (const [mode, m] of Object.entries(safeCheck)) {
+      if (m.meterBottomGap < 33 || m.meterBottomGap > 36) issue(`${name} safe-area(${mode}): .meter bottom gap expected ~34px, got ${m.meterBottomGap}px`);
+      if (m.cardBottomGap < 47 || m.cardBottomGap > 50) issue(`${name} safe-area(${mode}): .beat.on bottom gap expected ~48px, got ${m.cardBottomGap}px`);
+      if (mode.startsWith('leftHeavy')) {
+        if (m.cardLeft < 43) issue(`${name} safe-area(${mode}): physical left inset not honored (${m.cardLeft}px < 44px)`);
+        if (m.cardRightGap > 20) issue(`${name} safe-area(${mode}): physical left inset leaked onto right edge (${m.cardRightGap}px)`);
+      } else {
+        if (m.cardRightGap < 43) issue(`${name} safe-area(${mode}): physical right inset not honored (${m.cardRightGap}px < 44px)`);
+        if (m.cardLeft > 20) issue(`${name} safe-area(${mode}): physical right inset leaked onto left edge (${m.cardLeft}px)`);
+      }
+    }
+  }
+
+  r.errors = errs;
+  if (errs.length) issue(`${name}: console/page errors ${JSON.stringify(errs).slice(0, 200)}`);
+  results.runs[name] = r;
+  await ctx.close();
+}
 
 (async () => {
   auditBannedHexes();
+  auditResponsiveCss();
   const only = process.argv[2];
   const takeShots = process.env.SHOTS === '1';
   const jobs = [
@@ -321,11 +671,24 @@ const M375 = { viewport: { width: 375, height: 667 }, deviceScaleFactor: 2, isMo
     ['vp-1024x768', { viewport: { width: 1024, height: 768 } }],
     ['vp-768x1024', { viewport: { width: 768, height: 1024 } }],
   ].filter(j => !only || j[0] === only || j[0].startsWith(only));
-  if (process.env.DEVICES) { jobs.length = 0; for (const j of PHONES) if (!only || j[0].startsWith(only)) jobs.push(j); }
+  const bilingualJobs = [
+    ['bilingual-1440x900', { viewport: { width: 1440, height: 900 } }],
+    ['bilingual-800x1000', { viewport: { width: 800, height: 1000 } }],
+    ['bilingual-390x844', M],
+    ['bilingual-375x667-light', M375],
+    ['bilingual-375x667-dark', { ...M375, colorScheme: 'dark' }],
+    ['bilingual-320x568', M320],
+  ].filter(j => !only || j[0] === only || j[0].startsWith(only));
+  if (process.env.DEVICES) {
+    jobs.length = 0;
+    bilingualJobs.length = 0;
+    for (const j of PHONES) if (!only || j[0].startsWith(only)) jobs.push(j);
+  }
 
   const browser = await chromium.launch(launchOpts());
   try {
     for (const [n, c, o] of jobs) { console.log('run', n); await run(browser, n, c, o || {}); }
+    for (const [n, c] of bilingualJobs) { console.log('run', n); await runBilingualToggleJourney(browser, n, c); }
   } finally {
     await browser.close();
   }
