@@ -1,3 +1,13 @@
+<div align="center">
+  <a href="https://www.automatest.org/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/brand/automatest-lockup-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/brand/automatest-lockup-light.svg">
+      <img alt="Automatest" src="./assets/brand/automatest-lockup-light.svg" width="481" height="120">
+    </picture>
+  </a>
+</div>
+
 # automatest-scroll-story (local prototype, NOT published)
 
 Scroll-linked canvas image sequence for automatest.org: scattered tests -> structure -> AI -> CI/CD -> one loop -> course CTA. Arabic-first (RTL), EN toggle (`?lang=en`).
